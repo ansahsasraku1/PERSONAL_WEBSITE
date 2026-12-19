@@ -140,6 +140,11 @@
     const postsByDate = [...posts].sort((a, b) => String(b.date).localeCompare(String(a.date)));
 
     document.documentElement.setAttribute("data-theme", CFG.theme || "gold");
+    {
+      const pc = (v) => { const n = parseFloat(v); return (isFinite(n) && n > 20 && n < 300 ? n : 100) / 100; };
+      document.documentElement.style.setProperty("--ts", pc(CFG.text_size));
+      document.documentElement.style.setProperty("--hs", pc(CFG.heading_size));
+    }
 
     // Logo (uploaded in the admin) or initials
     const brandMark = () => has(P.logo)
@@ -291,7 +296,29 @@
       const H = S.home || {};
       fill("#hero-coord", `<span class="dot"></span>${esc(P.coordinates)} — ${esc((P.location || "").split(",")[0].toUpperCase())}, GHANA`);
       fill("#hero-title", esc(P.title));
-      fill("#hero-h1", `${lines(H.headline)}${has(H.headline_highlight) ? `<br><em>${esc(H.headline_highlight)}</em>` : ""}`);
+      // Big name + tagline lines underneath
+      const tagline = `${lines(H.headline)}${has(H.headline_highlight) ? `<br><em>${esc(H.headline_highlight)}</em>` : ""}`;
+      if (has(H.hero_name)) {
+        fill("#hero-h1", esc(H.hero_name));
+        if (has(H.headline) || has(H.headline_highlight)) fill("#hero-tagline", tagline); else $("#hero-tagline")?.remove();
+      } else {
+        fill("#hero-h1", tagline);
+        $("#hero-tagline")?.remove();
+      }
+      // Size controls (Home page → sizes)
+      const pct = (v, d = 100) => { const n = parseFloat(v); return (isFinite(n) && n > 20 && n < 300 ? n : d) / 100; };
+      const root = document.documentElement.style;
+      root.setProperty("--name-scale", pct(H.name_size));
+      root.setProperty("--tag-scale", pct(H.headline_size));
+      // Top photo with focus point, height and darkness
+      const hero = $("#hero");
+      if (hero && has(H.hero_image)) {
+        const focus = /^\s*\d{1,3}(\.\d+)?%\s+\d{1,3}(\.\d+)?%\s*$/.test(H.hero_focus || "") ? H.hero_focus.trim() : "50% 50%";
+        const ov = parseFloat(H.hero_overlay), shade = Math.min(0.9, Math.max(0, (isFinite(ov) ? ov : 50) / 100));
+        hero.classList.add("has-photo", "h-" + (["short", "medium", "tall", "full"].includes(H.hero_height) ? H.hero_height : "medium"));
+        hero.style.setProperty("--shade", shade);
+        hero.insertAdjacentHTML("afterbegin", `<div class="hero-photo"><img src="${esc(src(H.hero_image))}" alt="" fetchpriority="high" style="object-position:${esc(focus)}" onerror="this.closest('.hero').classList.remove('has-photo');this.parentNode.remove()"></div><div class="hero-shade"></div>`);
+      }
       fill("#hero-lead", inline(esc(H.intro || "")));
       fill("#hero-buttons", arr(H.buttons).map(linkHtml).join(""));
       const mono = `<div class="monogram"><div>${esc(P.initials)}<small>ADD YOUR PHOTO</small></div></div>`;

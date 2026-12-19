@@ -1,5 +1,12 @@
 {
-  "headline": "Mapping risk.\nUnderstanding problems.\nBuildiing solutions.",
+  "hero_name": "Dennis Appiah Ansah",
+  "hero_image": "",
+  "hero_focus": "50% 50%",
+  "hero_height": "medium",
+  "hero_overlay": "50",
+  "name_size": "100",
+  "headline_size": "100",
+  "headline": "Mapping risk.\nUnderstanding problems.\nBuilding solutions.",
   "headline_highlight": "Raising builders.",
   "intro": "I'm **Dennis Appiah Ansah** — a Geomatic Engineering student at KNUST who turns field data into tools communities can use, researches **flood risk and urban sanitation**, and leads hands-on STEM outreach as President of **RSEDC**.",
   "buttons": [

@@ -22,6 +22,8 @@ This is the personal website of **Dennis Appiah** (formal name: Ansah Dennis App
 - The admin UI in `admin/` (index.html, admin.css, admin.js) builds its forms from **`admin/schema.json`**, which mirrors `.pages.yml` with components expanded.
 - **When adding a content field, update all four:** the JSON in `content/`, `.pages.yml`, `admin/schema.json` and the renderer in `js/main.js`.
 - The profile has `photo` (hero portrait) and `logo` (menu mark and favicon; falls back to `initials`).
+- Home hero: `home.hero_name` is the big H1 and `headline`/`headline_highlight` form the tagline under it. When `home.hero_image` is set, the hero becomes a full-width photo (`.hero.has-photo`, portrait hidden), using `hero_focus` ("x% y%" → object-position), `hero_height` (short/medium/tall/full) and `hero_overlay` (0–90 darkness). The laptop admin renders `hero_focus` with a click-to-frame picker (`widget: "focus"` in schema.json).
+- Font sizes: `settings.text_size`/`heading_size` set the CSS vars `--ts`/`--hs` (percent), and `home.name_size`/`headline_size` set `--name-scale`/`--tag-scale`. In style.css, every px font-size is `calc(Npx * var(--ts, 1))` and every clamp heading is `* var(--hs, 1)`; keep that pattern for new rules.
 - Online, Netlify redirects `/admin/*` to app.pagescms.org.
 
 ## Rules when editing

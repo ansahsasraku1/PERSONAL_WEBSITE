@@ -166,6 +166,7 @@
       return wrap;
     }
 
+    if (f.widget === "focus") return focusField(f, obj, file, wrap);
     switch (f.type) {
       case "boolean": {
         const cb = h("input", { type: "checkbox", onchange: e => set(e.target.checked) });
@@ -202,6 +203,51 @@
         return wrap;
       }
     }
+  }
+
+  /* ---------- photo focus picker with phone + laptop previews ---------- */
+  function focusField(f, obj, file, wrap) {
+    const parse = v => { const m = String(v || "").match(/(\d+(?:\.\d+)?)%\s+(\d+(?:\.\d+)?)%/); return m ? [+m[1], +m[2]] : [50, 50]; };
+    const PH = { short: 186, medium: 192, tall: 225, full: 248 }, LP = { short: 98, medium: 121, tall: 145, full: 153 };
+    const box = h("div", { class: "focus-wrap" });
+    const txt = h("input", { type: "text", value: obj[f.name] || "50% 50%", oninput: e => { obj[f.name] = e.target.value; markDirty(file); paint(); } });
+    function frame(kind, w, hgt, pos, src, shade, name) {
+      return h("div", { class: "pv " + kind },
+        h("div", { class: "pv-screen", style: `width:${w}px;height:${hgt}px` },
+          h("img", { src, alt: "", style: `object-position:${pos}` }),
+          h("div", { class: "pv-shade", style: `background:rgba(0,0,0,${shade})` }),
+          h("div", { class: "pv-name", style: `font-size:${kind === "phone" ? 15 : 19}px` }, name || "Your name")),
+        h("small", {}, kind === "phone" ? "Phone" : "Laptop"));
+    }
+    function paint() {
+      box.innerHTML = "";
+      const img = obj[f.image_field];
+      if (!img) { box.append(h("div", { class: "empty", style: "padding:22px" }, "Upload a top photo above, then click on it here to choose what stays in view.")); return; }
+      const [x, y] = parse(obj[f.name]); const pos = `${x}% ${y}%`;
+      const u = mediaUrl(img);
+      const ov = parseFloat(obj.hero_overlay); const shade = (isFinite(ov) ? ov : 50) / 100;
+      const height = obj.hero_height || "medium";
+      const pick = h("div", { class: "focus-pick", title: "Click the most important part of the photo" },
+        h("img", { src: u, alt: "", onclick: e => {
+          const r = e.target.getBoundingClientRect();
+          const nx = Math.round(((e.clientX - r.left) / r.width) * 100), ny = Math.round(((e.clientY - r.top) / r.height) * 100);
+          obj[f.name] = `${Math.max(0, Math.min(100, nx))}% ${Math.max(0, Math.min(100, ny))}%`; txt.value = obj[f.name]; markDirty(file); paint();
+        } }),
+        h("span", { class: "focus-dot", style: `left:${x}%;top:${y}%` }));
+      box.append(
+        h("p", { class: "help", style: "margin:0 0 8px" }, "Click the part of the photo that must always stay visible (e.g. your face). The previews show how each screen crops it."),
+        h("div", { class: "focus-grid" }, pick,
+          h("div", { class: "pv-row" },
+            frame("phone", 140, PH[height] || 192, pos, u, shade, obj.hero_name),
+            frame("laptop", 300, LP[height] || 121, pos, u, shade, obj.hero_name))));
+    }
+    const repaint = () => { if (box.isConnected) paint(); };
+    document.addEventListener("media-changed", repaint);
+    document.addEventListener("change", e => { if (e.target.closest(".form") && box.isConnected) setTimeout(paint, 0); });
+    paint();
+    wrap.append(fieldLabel(f), box, h("div", { class: "btn-line", style: "margin-top:10px" }, txt,
+      h("button", { type: "button", class: "small-btn", onclick: () => { obj[f.name] = "50% 50%"; txt.value = obj[f.name]; markDirty(file); paint(); } }, "Centre")));
+    return wrap;
   }
 
   function richText(f, obj, file, wrap) {
@@ -245,7 +291,7 @@
   function mediaField(f, obj, file, wrap) {
     const isImg = f.type === "image";
     const thumb = h("div", { class: "media-thumb" + (f.name === "photo" ? " round" : "") });
-    const path = h("input", { type: "text", placeholder: "No file yet", oninput: e => { obj[f.name] = e.target.value; markDirty(file); paint(); } });
+    const path = h("input", { type: "text", placeholder: "No file yet", oninput: e => { obj[f.name] = e.target.value; markDirty(file); paint(); document.dispatchEvent(new Event("media-changed")); } });
     path.value = obj[f.name] || "";
     function paint() {
       const v = obj[f.name];
@@ -256,7 +302,7 @@
     }
     const input = h("input", { type: "file", hidden: true, accept: isImg ? "image/*" : ".pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.zip", onchange: async e => {
       const fl = e.target.files[0]; if (!fl) return;
-      try { toast("Uploading…"); const p = await upload(fl); obj[f.name] = p; path.value = p; markDirty(file); paint(); toast("Uploaded — remember to Save"); }
+      try { toast("Uploading…"); const p = await upload(fl); obj[f.name] = p; path.value = p; markDirty(file); paint(); document.dispatchEvent(new Event("media-changed")); toast("Uploaded — remember to Save"); }
       catch (err) { toast(err.message, true); }
       e.target.value = "";
     } });
@@ -264,7 +310,7 @@
     wrap.append(fieldLabel(f), h("div", { class: "media" }, thumb, h("div", { class: "media-ctrl" },
       h("div", { class: "btns" },
         h("button", { type: "button", class: "small-btn", onclick: () => input.click() }, obj[f.name] ? (isImg ? "Change photo" : "Change file") : (isImg ? "Upload photo" : "Upload file")),
-        h("button", { type: "button", class: "small-btn danger", onclick: () => { obj[f.name] = ""; path.value = ""; markDirty(file); paint(); } }, "Remove")),
+        h("button", { type: "button", class: "small-btn danger", onclick: () => { obj[f.name] = ""; path.value = ""; markDirty(file); paint(); document.dispatchEvent(new Event("media-changed")); } }, "Remove")),
       path, input)));
     return wrap;
   }

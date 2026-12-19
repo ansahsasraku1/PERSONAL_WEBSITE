@@ -161,3 +161,18 @@ dialog::backdrop { background: #0008; }
 .msg-text { margin: 0; white-space: pre-wrap; }
 .msg-details { margin: 0; background: var(--bg); padding: 10px 12px; border-radius: 8px; font-size: 13px; white-space: pre-wrap; font-family: inherit; }
 .pill.gold { background: #f4e3a8; }
+
+/* photo focus picker */
+.focus-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .focus-grid { grid-template-columns: minmax(0, 1fr); } }
+.focus-pick { position: relative; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); cursor: crosshair; line-height: 0; }
+.focus-pick img { width: 100%; height: auto; display: block; }
+.focus-dot { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; border: 3px solid #fff; background: rgba(201,162,39,.85); box-shadow: 0 0 0 2px rgba(0,0,0,.45), 0 4px 14px rgba(0,0,0,.4); pointer-events: none; }
+.pv-row { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-end; }
+.pv { display: grid; gap: 6px; justify-items: center; }
+.pv small { color: var(--muted); font-weight: 700; font-size: 12px; }
+.pv-screen { position: relative; overflow: hidden; background: #111; border: 5px solid #1b1b1d; border-radius: 12px; max-width: 100%; }
+.pv.phone .pv-screen { border-radius: 18px; }
+.pv-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.pv-shade { position: absolute; inset: 0; }
+.pv-name { position: absolute; left: 10px; right: 10px; bottom: 10px; color: #fff; font-family: Fraunces, Georgia, serif; font-weight: 800; line-height: 1.05; text-shadow: 0 2px 10px rgba(0,0,0,.5); }

@@ -128,13 +128,162 @@
   "path": "content/home.json",
   "fields": [
    {
+    "name": "hero_name",
+    "label": "Main heading (your name)",
+    "type": "string"
+   },
+   {
+    "name": "hero_image",
+    "label": "Top photo (shown behind your name — leave empty for no photo)",
+    "type": "image"
+   },
+   {
+    "name": "hero_focus",
+    "label": "Photo focus point — across% down% (e.g. 50% 30%). The admin on your laptop lets you click to set it.",
+    "type": "string",
+    "widget": "focus",
+    "image_field": "hero_image"
+   },
+   {
+    "name": "hero_height",
+    "label": "Photo height",
+    "type": "select",
+    "options": {
+     "values": [
+      {
+       "value": "short",
+       "label": "Short — a slim banner"
+      },
+      {
+       "value": "medium",
+       "label": "Medium (recommended)"
+      },
+      {
+       "value": "tall",
+       "label": "Tall"
+      },
+      {
+       "value": "full",
+       "label": "Full screen"
+      }
+     ]
+    }
+   },
+   {
+    "name": "hero_overlay",
+    "label": "Photo darkness (so the text stays readable)",
+    "type": "select",
+    "options": {
+     "values": [
+      {
+       "value": "0",
+       "label": "0% — none"
+      },
+      {
+       "value": "20",
+       "label": "20%"
+      },
+      {
+       "value": "30",
+       "label": "30%"
+      },
+      {
+       "value": "40",
+       "label": "40%"
+      },
+      {
+       "value": "50",
+       "label": "50% (recommended)"
+      },
+      {
+       "value": "60",
+       "label": "60%"
+      },
+      {
+       "value": "70",
+       "label": "70%"
+      },
+      {
+       "value": "80",
+       "label": "80%"
+      }
+     ]
+    }
+   },
+   {
+    "name": "name_size",
+    "label": "Main heading size",
+    "type": "select",
+    "options": {
+     "values": [
+      {
+       "value": "70",
+       "label": "Much smaller (70%)"
+      },
+      {
+       "value": "85",
+       "label": "Smaller (85%)"
+      },
+      {
+       "value": "100",
+       "label": "Normal (100%)"
+      },
+      {
+       "value": "115",
+       "label": "Bigger (115%)"
+      },
+      {
+       "value": "130",
+       "label": "Much bigger (130%)"
+      },
+      {
+       "value": "145",
+       "label": "Huge (145%)"
+      }
+     ]
+    }
+   },
+   {
+    "name": "headline_size",
+    "label": "Tagline size",
+    "type": "select",
+    "options": {
+     "values": [
+      {
+       "value": "70",
+       "label": "Much smaller (70%)"
+      },
+      {
+       "value": "85",
+       "label": "Smaller (85%)"
+      },
+      {
+       "value": "100",
+       "label": "Normal (100%)"
+      },
+      {
+       "value": "115",
+       "label": "Bigger (115%)"
+      },
+      {
+       "value": "130",
+       "label": "Much bigger (130%)"
+      },
+      {
+       "value": "145",
+       "label": "Huge (145%)"
+      }
+     ]
+    }
+   },
+   {
     "name": "headline",
-    "label": "Big headline (new line = line break)",
+    "label": "Tagline under your name (new line = line break)",
     "type": "text"
    },
    {
     "name": "headline_highlight",
-    "label": "Gold highlighted line",
+    "label": "Gold highlighted tagline line",
     "type": "string"
    },
    {
@@ -937,6 +1086,64 @@
       {
        "value": "earth",
        "label": "Brown & white"
+      }
+     ]
+    }
+   },
+   {
+    "name": "text_size",
+    "label": "Text size (whole site)",
+    "type": "select",
+    "options": {
+     "values": [
+      {
+       "value": "90",
+       "label": "Smaller (90%)"
+      },
+      {
+       "value": "100",
+       "label": "Normal (100%)"
+      },
+      {
+       "value": "110",
+       "label": "Bigger (110%)"
+      },
+      {
+       "value": "120",
+       "label": "Much bigger (120%)"
+      }
+     ]
+    }
+   },
+   {
+    "name": "heading_size",
+    "label": "Heading size (whole site)",
+    "type": "select",
+    "options": {
+     "values": [
+      {
+       "value": "70",
+       "label": "Much smaller (70%)"
+      },
+      {
+       "value": "85",
+       "label": "Smaller (85%)"
+      },
+      {
+       "value": "100",
+       "label": "Normal (100%)"
+      },
+      {
+       "value": "115",
+       "label": "Bigger (115%)"
+      },
+      {
+       "value": "130",
+       "label": "Much bigger (130%)"
+      },
+      {
+       "value": "145",
+       "label": "Huge (145%)"
       }
      ]
     }
