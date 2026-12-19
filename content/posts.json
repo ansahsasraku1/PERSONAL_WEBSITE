@@ -5,11 +5,16 @@
     "date": "2026-12-17",
     "published": true,
     "featured": true,
-    "cover": "",
+    "cover": "/assets/uploads/20260520_140943.jpg",
     "category": "Updates",
     "summary": "Why I built this site, and what I'll be sharing here — research, projects and STEM outreach.",
     "body": "This is a sample post so you can see how posts look. Edit it or delete it from the admin panel.\n\n## What you'll find here\n\n- Updates on my **flood risk and sanitation research** in Kisseman\n- New **geospatial systems** and apps I build\n- Stories from **RSEDC** STEM outreach sessions\n\nThanks for visiting — feel free to [get in touch](contact.html).",
-    "photos": [],
+    "photos": [
+      {
+        "image": "/assets/uploads/20251121_095250.jpg",
+        "caption": "2025 Intenship"
+      }
+    ],
     "links": [
       {
         "label": "See my projects",
@@ -20,6 +25,11 @@
         "label": "Contact me",
         "url": "contact.html",
         "style": "outline"
+      },
+      {
+        "label": "My Linkedin",
+        "url": "https://www.linkedin.com/in/dennis-appiah-ansah-0aa4a72aa/",
+        "style": "button"
       }
     ]
   }
