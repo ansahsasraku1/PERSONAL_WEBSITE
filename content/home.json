@@ -1,5 +1,5 @@
 {
-  "headline": "Mapping risk.\nBuilding systems.",
+  "headline": "Mapping risk.\nUnderstanding problems.\nBuildiing solutions.",
   "headline_highlight": "Raising builders.",
   "intro": "I'm **Dennis Appiah Ansah** — a Geomatic Engineering student at KNUST who turns field data into tools communities can use, researches **flood risk and urban sanitation**, and leads hands-on STEM outreach as President of **RSEDC**.",
   "buttons": [
@@ -37,18 +37,18 @@
   "pillars": [
     {
       "title": "Geospatial Systems",
-      "icon": "map",
-      "text": "Web and mobile tools that turn field data, elevation models and rainfall into decisions — from flood early warning to crop-rotation planning."
+      "text": "Web and mobile tools that turn field data, elevation models and rainfall into decisions — from flood early warning to crop-rotation planning.",
+      "icon": "map"
     },
     {
       "title": "Flood & Sanitation Research",
-      "icon": "research",
-      "text": "Field-driven research on flood risk and urban sanitation in Kisseman, Kumasi, using GPS surveys, DEM analysis and weighted overlay modelling."
+      "text": "Field-driven research on flood risk and urban sanitation in Kisseman, Kumasi, using GPS surveys, DEM analysis and weighted overlay modelling.",
+      "icon": "research"
     },
     {
       "title": "STEM Outreach & Leadership",
-      "icon": "people",
-      "text": "As President of RSEDC, I lead hands-on STEM programmes that give Junior High School students their first taste of engineering."
+      "text": "As President of RSEDC, I lead hands-on STEM programmes that give Junior High School students their first taste of engineering.",
+      "icon": "people"
     }
   ],
   "cta_title": "Have a project, a research idea, or a school that needs STEM?",
