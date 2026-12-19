@@ -1,0 +1,14 @@
+[
+  {
+    "title": "GIS & mapping projects",
+    "text": "Spatial analysis, map production, field survey setup with KoboToolbox, and ArcGIS Pro workflows."
+  },
+  {
+    "title": "Web apps & dashboards",
+    "text": "Flask, Streamlit or Next.js systems — from data dashboards to complete business tools."
+  },
+  {
+    "title": "STEM sessions & mentoring",
+    "text": "Hands-on STEM activities for schools, and guidance for students starting in GIS or coding."
+  }
+]

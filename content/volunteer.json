@@ -1,0 +1,51 @@
+[
+  {
+    "role": "President",
+    "org": "Rural STEM Education Development Club (RSEDC)",
+    "period": "Present",
+    "summary": "Leading a student club that brings practical, hands-on STEM education to Junior High School students in and around Kumasi.",
+    "highlights": [
+      "Lead club strategy, partnerships and programmes",
+      "Coordinate volunteer facilitation and media teams"
+    ],
+    "image": "",
+    "links": []
+  },
+  {
+    "role": "Partnership Coordinator",
+    "org": "Kumasi STEM Build Lab — RSEDC × Sylvia Obeng Foundation",
+    "period": "May 2026 – Present",
+    "summary": "Coordinated the partnership behind a weekly hands-on STEM programme for a cohort of 12 JHS students.",
+    "highlights": [
+      "Weekly two-hour build sessions",
+      "Baseline survey at Ayeduase RC JHS",
+      "Meeting minutes, outreach and communications"
+    ],
+    "image": "",
+    "links": []
+  },
+  {
+    "role": "Activity Designer",
+    "org": "RSEDC Bridge-Building Challenge",
+    "period": "Mar 2026",
+    "summary": "Wrote an illustrated, step-by-step manual for a popsicle-stick truss bridge activity for JHS students.",
+    "highlights": [
+      "45-stick truss bridge design",
+      "Diagrams and facilitator guidance"
+    ],
+    "image": "",
+    "links": []
+  },
+  {
+    "role": "Developer & Organiser",
+    "org": "KNUST GIS Day 2026 — Department of Geomatic Engineering",
+    "period": "Nov 2026",
+    "summary": "Built and ran the live GEO TREASURE HUNT game for students celebrating GIS Day.",
+    "highlights": [
+      "Live multiplayer game on a map of Africa",
+      "Admin tools for event staff"
+    ],
+    "image": "",
+    "links": []
+  }
+]

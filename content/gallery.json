@@ -1,0 +1,50 @@
+[
+  {
+    "image": "assets/images/gallery/stem-build-lab-1.jpg",
+    "caption": "Students at work during a Kumasi STEM Build Lab session",
+    "category": "Outreach",
+    "date": "2026",
+    "location": "Kumasi",
+    "link": ""
+  },
+  {
+    "image": "assets/images/gallery/kisseman-survey-1.jpg",
+    "caption": "Drainage field survey in Kisseman",
+    "category": "Fieldwork",
+    "date": "2026",
+    "location": "Kisseman, Kumasi",
+    "link": ""
+  },
+  {
+    "image": "assets/images/gallery/gis-day-2026.jpg",
+    "caption": "GEO TREASURE HUNT live on GIS Day 2026",
+    "category": "Events",
+    "date": "Nov 2026",
+    "location": "KNUST",
+    "link": ""
+  },
+  {
+    "image": "assets/images/gallery/bridge-challenge.jpg",
+    "caption": "Popsicle-stick truss bridges built by JHS students",
+    "category": "Outreach",
+    "date": "Mar 2026",
+    "location": "Kumasi",
+    "link": ""
+  },
+  {
+    "image": "assets/images/gallery/rsedc-team.jpg",
+    "caption": "The RSEDC team",
+    "category": "Leadership",
+    "date": "2026",
+    "location": "KNUST",
+    "link": ""
+  },
+  {
+    "image": "assets/images/gallery/floodwatch-demo.jpg",
+    "caption": "Presenting FloodWatch",
+    "category": "Events",
+    "date": "2026",
+    "location": "",
+    "link": ""
+  }
+]

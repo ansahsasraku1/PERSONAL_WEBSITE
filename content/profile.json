@@ -1,0 +1,52 @@
+{
+  "name": "Dennis Appiah",
+  "formal_name": "Ansah Dennis Appiah",
+  "initials": "DA",
+  "title": "Geomatic Engineering Student · Geospatial Systems Developer · STEM Advocate",
+  "tagline": "I map risk, build geospatial systems, and bring hands-on STEM to the next generation.",
+  "location": "Kumasi, Ashanti Region, Ghana",
+  "coordinates": "06°40′00″N · 01°34′00″W",
+  "photo": "assets/images/profile.jpg",
+  "logo": "",
+  "cv": "assets/docs/Dennis-Appiah-CV.pdf",
+  "email": "daappiah11@gmail.com",
+  "phone": "+233553558504",
+  "availability": "Open to research collaborations, internships and project builds",
+  "socials": [
+    {
+      "label": "Email",
+      "url": "mailto:daappiah11@gmail.com",
+      "icon": "mail"
+    },
+    {
+      "label": "WhatsApp",
+      "url": "https://wa.me/233553558504",
+      "icon": "whatsapp"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "",
+      "icon": "linkedin"
+    },
+    {
+      "label": "GitHub",
+      "url": "",
+      "icon": "github"
+    },
+    {
+      "label": "ResearchGate",
+      "url": "",
+      "icon": "research"
+    },
+    {
+      "label": "Google Scholar",
+      "url": "",
+      "icon": "scholar"
+    },
+    {
+      "label": "X / Twitter",
+      "url": "",
+      "icon": "x"
+    }
+  ]
+}

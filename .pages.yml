@@ -1,0 +1,256 @@
+# =====================================================================
+# Admin panel (Pages CMS) — https://app.pagescms.org
+# This file tells the admin panel which content you can edit and how
+# each form looks. Uploaded photos/files go to assets/uploads/.
+# =====================================================================
+
+media:
+  input: assets/uploads
+  output: /assets/uploads
+
+components:
+  link:
+    label: Link / button
+    type: object
+    fields:
+      - name: label
+        label: Text shown
+        type: string
+        required: true
+      - name: url
+        label: Link (https://…, a page like contact.html, or an uploaded file)
+        type: string
+        required: true
+      - name: style
+        label: Show as
+        type: select
+        default: button
+        options:
+          values:
+            - { value: button, label: "Gold button" }
+            - { value: outline, label: "Outline button" }
+            - { value: link, label: "Text link" }
+
+content:
+  # ---------------- BLOG ----------------
+  - name: posts
+    label: Blog posts
+    type: file
+    path: content/posts.json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: slug, label: "Web address name (optional, e.g. gis-day-2026)", type: string }
+      - { name: date, label: Date, type: date, required: true }
+      - { name: published, label: Published (untick to hide), type: boolean, default: true }
+      - { name: featured, label: Pin to the top of the home page carousel, type: boolean, default: false }
+      - { name: cover, label: Cover picture, type: image }
+      - { name: category, label: Category (e.g. Research, Outreach, Projects, Events), type: string }
+      - { name: summary, label: Short summary (shown on the card), type: text }
+      - { name: body, label: Full story, type: rich-text }
+      - name: photos
+        label: Extra photos
+        type: object
+        list: true
+        fields:
+          - { name: image, label: Photo, type: image }
+          - { name: caption, label: Caption, type: string }
+      - { name: links, label: Links & buttons, component: link, list: true }
+
+  # ---------------- PAGES ----------------
+  - name: home
+    label: Home page
+    type: file
+    path: content/home.json
+    fields:
+      - { name: headline, label: "Big headline (new line = line break)", type: text }
+      - { name: headline_highlight, label: Gold highlighted line, type: string }
+      - { name: intro, label: "Intro text (**bold** works)", type: text }
+      - { name: buttons, label: Hero buttons, component: link, list: true }
+      - name: stats
+        label: Headline numbers
+        type: object
+        list: true
+        fields:
+          - { name: value, label: Number, type: string }
+          - { name: label, label: Description, type: string }
+      - { name: pillars_title, label: '"What I do" title', type: string }
+      - { name: pillars_text, label: '"What I do" text', type: text }
+      - name: pillars
+        label: '"What I do" cards'
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+          - name: icon
+            label: Icon
+            type: select
+            options: { values: [map, research, people, code, book, camera] }
+      - { name: cta_title, label: Bottom call-to-action title, type: string }
+      - { name: cta_buttons, label: Bottom buttons, component: link, list: true }
+
+  - name: about
+    label: About page
+    type: file
+    path: content/about.json
+    fields:
+      - { name: headline, label: "Page headline (new line = line break)", type: text }
+      - { name: subtitle, label: Subtitle, type: text }
+      - { name: intro, label: Opening statement, type: text }
+      - { name: body, label: Full story, type: rich-text }
+      - { name: buttons, label: Buttons, component: link, list: true }
+      - name: facts
+        label: At a glance
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Label, type: string }
+          - { name: value, label: Value, type: string }
+      - name: values
+        label: Principles
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+      - name: skills
+        label: Skills
+        type: object
+        list: true
+        fields:
+          - { name: group, label: Group name, type: string }
+          - { name: items, label: Skills, type: string, list: true }
+      - name: timeline
+        label: Journey / milestones (newest first)
+        type: object
+        list: true
+        fields:
+          - { name: date, label: Date, type: string }
+          - { name: title, label: Title, type: string }
+          - { name: text, label: Text, type: text }
+
+  - name: projects
+    label: Projects
+    type: file
+    path: content/projects.json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: year, label: Year, type: string }
+      - name: status
+        label: Status
+        type: select
+        options: { values: [Live, Completed, In progress, Prototype] }
+      - name: category
+        label: Category
+        type: select
+        options: { values: [Geospatial, Software, Research, Education] }
+      - { name: featured, label: Show on home page, type: boolean }
+      - { name: image, label: Picture / screenshot, type: image }
+      - { name: summary, label: Summary, type: text }
+      - { name: highlights, label: Key details, type: string, list: true }
+      - { name: tech, label: Tools used, type: string, list: true }
+      - { name: links, label: Links & buttons, component: link, list: true }
+
+  - name: research
+    label: Research
+    type: file
+    path: content/research.json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - name: type
+        label: Type
+        type: select
+        options: { values: [Conference, Paper, Journal article, Proposal, Report, Coursework, Poster] }
+      - { name: year, label: Year, type: string }
+      - { name: venue, label: "Venue / where presented", type: string }
+      - { name: summary, label: Summary, type: text }
+      - { name: tags, label: Tags, type: string, list: true }
+      - { name: links, label: Links & buttons (paper, slides…), component: link, list: true }
+
+  - name: volunteer
+    label: Volunteering & leadership
+    type: file
+    path: content/volunteer.json
+    list: true
+    fields:
+      - { name: role, label: Role, type: string, required: true }
+      - { name: org, label: Organisation / activity, type: string }
+      - { name: period, label: "Period (e.g. May 2026 – Present)", type: string }
+      - { name: summary, label: Summary, type: text }
+      - { name: highlights, label: Highlights, type: string, list: true }
+      - { name: image, label: Picture, type: image }
+      - { name: links, label: Links & buttons, component: link, list: true }
+
+  - name: gallery
+    label: Gallery
+    type: file
+    path: content/gallery.json
+    list: true
+    fields:
+      - { name: image, label: Photo, type: image, required: true }
+      - { name: caption, label: Caption, type: string }
+      - { name: category, label: "Category (e.g. Outreach, Fieldwork, Events)", type: string }
+      - { name: date, label: Date, type: string }
+      - { name: location, label: Location, type: string }
+      - { name: link, label: "Link (optional — e.g. a blog post)", type: string }
+
+  - name: services
+    label: Services (Contact page)
+    type: file
+    path: content/services.json
+    list: true
+    fields:
+      - { name: title, label: Title, type: string }
+      - { name: text, label: Text, type: text }
+
+  # ---------------- PROFILE & SETTINGS ----------------
+  - name: profile
+    label: My profile & social links
+    type: file
+    path: content/profile.json
+    fields:
+      - { name: name, label: Name, type: string }
+      - { name: formal_name, label: Formal name, type: string }
+      - { name: initials, label: Initials (logo), type: string }
+      - { name: title, label: Professional title, type: string }
+      - { name: tagline, label: Tagline, type: text }
+      - { name: photo, label: Profile photo, type: image }
+      - { name: logo, label: "Logo (optional — replaces the initials in the menu)", type: image }
+      - { name: cv, label: CV (PDF), type: file }
+      - { name: email, label: Email, type: string }
+      - { name: phone, label: "Phone (with country code)", type: string }
+      - { name: location, label: Location, type: string }
+      - { name: coordinates, label: Coordinates text, type: string }
+      - { name: availability, label: Availability badge, type: string }
+      - name: socials
+        label: Social links (leave link empty to hide)
+        type: object
+        list: true
+        fields:
+          - { name: label, label: Name, type: string }
+          - { name: url, label: Link, type: string }
+          - name: icon
+            label: Icon
+            type: select
+            options: { values: [mail, whatsapp, linkedin, github, research, scholar, orcid, x, youtube, facebook, instagram, link] }
+
+  - name: settings
+    label: Site settings (theme, forms, booking)
+    type: file
+    path: content/settings.json
+    fields:
+      - name: theme
+        label: Colour theme
+        type: select
+        options:
+          values:
+            - { value: gold, label: "Gold, black & white" }
+            - { value: stone, label: "Grey & white" }
+            - { value: earth, label: "Brown & white" }
+      - { name: site_title, label: Site title, type: string }
+      - { name: site_url, label: "Your live website address (e.g. https://dennisappiah.netlify.app) — used for links and pictures in newsletters", type: string }
+      - { name: forms_url, label: "Forms & newsletter URL (your Google Apps Script web app link, ends with /exec)", type: string }
+      - { name: booking_url, label: "Cal.com / Calendly link (shows a live calendar)", type: string }

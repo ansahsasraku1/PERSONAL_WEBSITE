@@ -1,0 +1,52 @@
+[
+  {
+    "title": "Geospatial Flood Risk Early Warning for Kisseman, Kumasi",
+    "type": "Conference",
+    "year": "2026",
+    "venue": "Esri User Conference (September 2026)",
+    "summary": "A weighted-overlay flood risk model combining drainage choke conditions, slope and rainfall, delivered to residents through a mobile early warning app.",
+    "tags": [
+      "Flood risk",
+      "Weighted overlay",
+      "Early warning"
+    ],
+    "links": []
+  },
+  {
+    "title": "Sanitation Infrastructure in Kisseman",
+    "type": "Paper",
+    "year": "2025–2026",
+    "venue": "Africa GIS 2025 · extended version in preparation",
+    "summary": "Mapping and evaluating urban sanitation infrastructure, being extended with hotspot analysis, flood inundation mapping and DEM-based analysis.",
+    "tags": [
+      "Urban sanitation",
+      "Hotspot analysis",
+      "GIS"
+    ],
+    "links": []
+  },
+  {
+    "title": "Ghana Geospatial Innovation Challenge — Concept Note",
+    "type": "Proposal",
+    "year": "2026",
+    "venue": "Author / proposer",
+    "summary": "A proposal for a national competition that challenges Ghanaian students to solve real problems with geospatial technology.",
+    "tags": [
+      "Student innovation",
+      "Geospatial education"
+    ],
+    "links": []
+  },
+  {
+    "title": "Saturation Flow Analysis at Top-High Intersection, Bomso",
+    "type": "Coursework",
+    "year": "2026",
+    "venue": "KNUST CE 367 · Group 11",
+    "summary": "Group analysis of saturation flow at a busy Kumasi intersection.",
+    "tags": [
+      "Traffic engineering",
+      "Field study"
+    ],
+    "links": []
+  }
+]

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="gold">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact & Book — Dennis Appiah</title>
+  <meta name="description" content="Contact Dennis Appiah, subscribe to his newsletter, or book an appointment for a project.">
+  <meta property="og:title" content="Contact & Book — Dennis Appiah">
+  <meta property="og:description" content="Contact Dennis Appiah, subscribe to his newsletter, or book an appointment for a project.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="contact">
+  <div id="site-header"></div>
+
+  <main>
+    <section class="section--dark page-hero js-contours" style="position:relative">
+      <div class="container">
+        <div class="eyebrow" style="position:relative">Contact</div>
+        <h1>Let's talk.</h1>
+        <p>Send a message, subscribe to updates, or book time with me to discuss a project, research collaboration or STEM programme.</p>
+      </div>
+    </section>
+
+    <section class="section section--light">
+      <div class="container contact-grid">
+        <div>
+          <div class="eyebrow">Reach me directly</div>
+          <ul class="contact-list" id="contact-list"></ul>
+          <div class="socials" id="contact-socials" style="--x:0"></div>
+        </div>
+
+        <div class="card">
+          <div class="tabs" role="tablist">
+            <button class="tab active" role="tab" aria-selected="true" data-panel="panel-message">Message</button>
+            <button class="tab" role="tab" aria-selected="false" data-panel="panel-booking">Book appointment</button>
+            <button class="tab" role="tab" aria-selected="false" data-panel="panel-newsletter">Newsletter</button>
+          </div>
+
+          <!-- MESSAGE -->
+          <div class="tab-panel" id="panel-message" role="tabpanel">
+            <form class="form js-form" data-form="contact" novalidate>
+              <div class="form-row">
+                <div class="field"><label for="c-name">Your name *</label><input id="c-name" name="name" required autocomplete="name"></div>
+                <div class="field"><label for="c-email">Email *</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
+              </div>
+              <div class="field"><label for="c-subject">Subject</label>
+                <select id="c-subject" name="subject">
+                  <option>General enquiry</option>
+                  <option>Research collaboration</option>
+                  <option>Project / freelance work</option>
+                  <option>STEM outreach / school partnership</option>
+                  <option>Speaking or event invitation</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field"><label for="c-msg">Message *</label><textarea id="c-msg" name="message" required></textarea></div>
+              <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off">
+              <div class="btn-row" style="align-items:center"><button class="btn btn--primary" type="submit">Send message</button></div>
+              <p class="form-status" role="status"></p>
+            </form>
+          </div>
+
+          <!-- BOOKING -->
+          <div class="tab-panel" id="panel-booking" role="tabpanel" hidden>
+            <div id="booking-area">
+              <p class="form-note" style="margin-bottom:20px">Tell me about your project and suggest a time. I'll confirm by email within 48 hours.</p>
+              <form class="form js-form" data-form="booking" novalidate>
+                <div class="form-row">
+                  <div class="field"><label for="b-name">Your name *</label><input id="b-name" name="name" required autocomplete="name"></div>
+                  <div class="field"><label for="b-email">Email *</label><input id="b-email" name="email" type="email" required autocomplete="email"></div>
+                </div>
+                <div class="form-row">
+                  <div class="field"><label for="b-phone">Phone / WhatsApp</label><input id="b-phone" name="phone" type="tel" autocomplete="tel"></div>
+                  <div class="field"><label for="b-type">What do you need? *</label>
+                    <select id="b-type" name="project_type" required>
+                      <option value="">Choose one…</option>
+                      <option>GIS / mapping project</option>
+                      <option>Web app or dashboard</option>
+                      <option>Research collaboration</option>
+                      <option>STEM session for a school</option>
+                      <option>Mentoring / guidance</option>
+                      <option>Other</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="field"><label for="b-date">Preferred date *</label><input id="b-date" name="preferred_date" type="date" required></div>
+                  <div class="field"><label for="b-time">Preferred time (GMT)</label><input id="b-time" name="preferred_time" type="time"></div>
+                </div>
+                <div class="field"><label for="b-mode">Meeting format</label>
+                  <select id="b-mode" name="meeting_format"><option>Online (Google Meet / Zoom)</option><option>Phone / WhatsApp call</option><option>In person (Kumasi)</option></select>
+                </div>
+                <div class="field"><label for="b-details">Project details *</label><textarea id="b-details" name="details" required placeholder="What are you trying to build or solve? Any deadline?"></textarea></div>
+                <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off">
+                <div class="btn-row"><button class="btn btn--primary" type="submit">Request appointment</button></div>
+                <p class="form-status" role="status"></p>
+              </form>
+            </div>
+          </div>
+
+          <!-- NEWSLETTER -->
+          <div class="tab-panel" id="panel-newsletter" role="tabpanel" hidden>
+            <h3 style="font-size:26px">Join the newsletter</h3>
+            <p class="form-note" style="margin-bottom:20px">Occasional updates on my research, new projects, STEM outreach and opportunities for students in geospatial tech.</p>
+            <div class="section--light" data-newsletter="contact" style="background:transparent"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">How I can help</div>
+          <h2>What you can book me for</h2>
+        </div>
+        <div class="grid grid-3" id="services"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

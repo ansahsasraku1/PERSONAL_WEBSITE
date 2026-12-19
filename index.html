@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="gold">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dennis Appiah — Geomatic Engineer, Geospatial Developer & STEM Advocate</title>
+  <meta name="description" content="Dennis Appiah — Geomatic Engineering student at KNUST, geospatial systems developer, flood risk researcher and President of RSEDC.">
+  <meta property="og:title" content="Dennis Appiah — Geomatic Engineer, Geospatial Developer & STEM Advocate">
+  <meta property="og:description" content="Dennis Appiah — Geomatic Engineering student at KNUST, geospatial systems developer, flood risk researcher and President of RSEDC.">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0b0c">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="home">
+  <div id="site-header"></div>
+
+  <main>
+    <!-- HERO -->
+    <section class="section--dark hero js-contours" style="position:relative">
+      <div class="container hero-grid">
+        <div>
+          <div class="coord" id="hero-coord"></div>
+          <div class="hero-title" id="hero-title"></div>
+          <h1 id="hero-h1"></h1>
+          <p class="hero-lead" id="hero-lead"></p>
+          <div class="btn-row" id="hero-buttons"></div>
+        </div>
+        <div class="portrait">
+          <div class="portrait-frame" id="portrait"></div>
+          <div class="portrait-tag" id="portrait-tag"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="section--light section--tight">
+      <div class="container"><div class="stats" id="stats"></div></div>
+    </section>
+
+    <!-- WHAT I DO -->
+    <section class="section section--dark">
+      <div class="container">
+        <div class="section-head reveal">
+          <div class="eyebrow">What I do</div>
+          <h2 id="pillars-title"></h2>
+          <p id="pillars-text"></p>
+        </div>
+        <div class="grid grid-3" id="pillars"></div>
+      </div>
+    </section>
+
+    <!-- LATEST POSTS CAROUSEL -->
+    <section class="section section--light2" id="home-posts-section">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <div class="eyebrow">Latest</div>
+            <h2>News &amp; stories</h2>
+            <p>What I've been working on lately — tap any story to read more.</p>
+          </div>
+          <a class="text-link" href="blog.html">All posts →</a>
+        </div>
+        <div id="home-posts"></div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECTS -->
+    <section class="section section--light">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <div class="eyebrow">Selected work</div>
+            <h2>Featured projects</h2>
+            <p>From flood early warning to crop-rotation planning — systems built to be used.</p>
+          </div>
+          <a class="text-link" href="projects.html">All projects →</a>
+        </div>
+        <div class="grid grid-3" id="featured"></div>
+      </div>
+    </section>
+
+    <!-- RESEARCH + VOLUNTEER -->
+    <section class="section section--dark2">
+      <div class="container grid grid-2" style="gap:64px">
+        <div class="reveal">
+          <div class="eyebrow">Research</div>
+          <h2 style="font-size:clamp(30px,3.6vw,42px)">Academic work</h2>
+          <ul class="timeline" id="home-research" style="margin-top:32px"></ul>
+          <a class="text-link" href="research.html">Research &amp; publications →</a>
+        </div>
+        <div class="reveal">
+          <div class="eyebrow">Leadership</div>
+          <h2 style="font-size:clamp(30px,3.6vw,42px)">Volunteering &amp; outreach</h2>
+          <ul class="timeline" id="home-volunteer" style="margin-top:32px"></ul>
+          <a class="text-link" href="volunteer.html">All activities →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GALLERY PREVIEW -->
+    <section class="section section--light" id="home-gallery-section">
+      <div class="container">
+        <div class="section-head section-head--split reveal">
+          <div>
+            <div class="eyebrow">In the field</div>
+            <h2>Moments from the work</h2>
+          </div>
+          <a class="text-link" href="gallery.html">Open gallery →</a>
+        </div>
+        <div class="gallery" id="home-gallery"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section section--dark js-contours" style="position:relative">
+      <div class="container cta-band" style="position:relative">
+        <div>
+          <div class="eyebrow">Let's work together</div>
+          <h2 id="cta-title"></h2>
+        </div>
+        <div class="btn-row" id="cta-buttons"></div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

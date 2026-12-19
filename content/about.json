@@ -1,0 +1,136 @@
+{
+  "headline": "Rooted in place.\nDriven by data.",
+  "subtitle": "Geomatic Engineering student, geospatial developer, researcher and STEM leader from Kumasi, Ghana.",
+  "intro": "I'm Dennis Appiah — a BSc Geomatic Engineering student at Kwame Nkrumah University of Science and Technology (KNUST), a geospatial systems developer, and President of the Rural STEM Education Development Club (RSEDC).",
+  "body": "My work sits where geospatial science meets real communities. I'm most interested in questions that maps can answer and software can act on: Which drains will choke first when the rain comes? Which crop should a farmer plant next season? How do we warn people early enough to matter?\n\nMy main research focus is flood risk and urban sanitation in Kisseman, Kumasi. I've surveyed 225 drainage points with KoboToolbox, combined them with SRTM elevation data and live rainfall in ArcGIS Pro, and built **FloodWatch** — a citizen-facing early warning app that turns that analysis into a simple Low / Moderate / High risk signal.\n\nAlongside research, I build software. I've developed Flask, Streamlit, Next.js and Google Apps Script systems for businesses, student organisations and competitions — including business operations platforms for a surveying equipment company, a member portal for RSEDC, and a live multiplayer map game for KNUST's GIS Day 2026.\n\nOutside the lab, I lead RSEDC, where we run hands-on STEM sessions for Junior High School students. Through our partnership with the Sylvia Obeng Foundation, the Kumasi STEM Build Lab gives a cohort of students weekly, practical engineering challenges — from bridge building to problem-solving with real materials.\n\nI'm deeply interested in Ghanaian history and culture — enough that I once built a browser strategy game set among the historical kingdoms of ancient Ghana. I believe the best engineering is rooted in place: it understands the people and the land it serves.",
+  "buttons": [
+    {
+      "label": "Get in touch",
+      "url": "contact.html",
+      "style": "outline"
+    }
+  ],
+  "facts": [
+    {
+      "label": "Studying",
+      "value": "BSc Geomatic Engineering, KNUST"
+    },
+    {
+      "label": "Based in",
+      "value": "Kumasi, Ghana"
+    },
+    {
+      "label": "Leads",
+      "value": "Rural STEM Education Development Club (RSEDC)"
+    },
+    {
+      "label": "Research",
+      "value": "Flood risk · Urban sanitation · GIS"
+    },
+    {
+      "label": "Builds with",
+      "value": "ArcGIS Pro, Python, Flask, Streamlit, Next.js"
+    }
+  ],
+  "values": [
+    {
+      "title": "Field first",
+      "text": "Good models start with good ground truth. I go out, measure, and photograph before I analyse."
+    },
+    {
+      "title": "Build to be used",
+      "text": "If a community member can't use it on their phone, it isn't finished."
+    },
+    {
+      "title": "Teach as you go",
+      "text": "Every project is a chance to bring a younger student along."
+    }
+  ],
+  "skills": [
+    {
+      "group": "GIS & Remote Sensing",
+      "items": [
+        "ArcGIS Pro",
+        "Weighted overlay analysis",
+        "DEM / slope analysis (SRTM)",
+        "KoboToolbox field surveys",
+        "Coordinate transformations (Helmert, UTM, Ghana Metre Grid)",
+        "Image interpretation",
+        "Leaflet web mapping",
+        "pyproj"
+      ]
+    },
+    {
+      "group": "Software Development",
+      "items": [
+        "Python",
+        "Flask",
+        "Streamlit",
+        "Next.js / React",
+        "TypeScript",
+        "JavaScript",
+        "Google Apps Script",
+        "SQLite / PostgreSQL",
+        "Tailwind CSS"
+      ]
+    },
+    {
+      "group": "Research & Communication",
+      "items": [
+        "Literature reviews",
+        "Research abstracts",
+        "Concept notes & proposals",
+        "Technical manuals",
+        "Report & PDF generation",
+        "Presentations"
+      ]
+    },
+    {
+      "group": "Leadership",
+      "items": [
+        "Club leadership",
+        "Partnership coordination",
+        "Event & programme design",
+        "Volunteer coordination",
+        "STEM facilitation"
+      ]
+    }
+  ],
+  "timeline": [
+    {
+      "date": "Dec 2026",
+      "title": "Ghana Geospatial Innovation Challenge (GGIC)",
+      "text": "Authored the concept note for a national student geospatial innovation competition."
+    },
+    {
+      "date": "Nov 2026",
+      "title": "KNUST GIS Day 2026",
+      "text": "Built GEO TREASURE HUNT, a live multiplayer map game for the Department of Geomatic Engineering."
+    },
+    {
+      "date": "2026",
+      "title": "NASA Space Apps Challenge",
+      "text": "Built GeoFarmer, a crop-rotation decision-support app using soil, terrain and climate layers."
+    },
+    {
+      "date": "Sep 2026",
+      "title": "FloodWatch — Esri User Conference",
+      "text": "Prepared the Kisseman flood early warning system for presentation."
+    },
+    {
+      "date": "May 2026",
+      "title": "Kumasi STEM Build Lab",
+      "text": "Coordinated the RSEDC × Sylvia Obeng Foundation partnership for weekly hands-on STEM sessions."
+    },
+    {
+      "date": "Mar 2026",
+      "title": "RSEDC bridge-building challenge",
+      "text": "Wrote the step-by-step manual for a JHS popsicle-stick truss bridge activity."
+    },
+    {
+      "date": "Present",
+      "title": "BSc Geomatic Engineering, KNUST",
+      "text": "Undergraduate studies in surveying, geodesy, GIS and remote sensing."
+    }
+  ]
+}

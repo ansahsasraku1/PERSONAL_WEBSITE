@@ -1,0 +1,17 @@
+# Netlify settings — no build step needed, the site is served as-is.
+[build]
+  publish = "."
+
+# Always fetch fresh content files so new posts show up immediately
+[[headers]]
+  for = "/content/*"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+# The built-in admin only works on your own computer (admin_server.py).
+# Online, /admin sends you to the Pages CMS editor instead.
+[[redirects]]
+  from = "/admin/*"
+  to = "https://app.pagescms.org"
+  status = 302
+  force = true

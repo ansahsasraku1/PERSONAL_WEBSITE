@@ -1,0 +1,151 @@
+[
+  {
+    "title": "FloodWatch — Kisseman Flood Early Warning",
+    "year": "2026",
+    "status": "Completed",
+    "category": "Geospatial",
+    "featured": true,
+    "image": "/assets/uploads/20250330_141352.jpg",
+    "summary": "A geospatial flood-risk early warning system for the Kisseman community, combining drainage surveys, terrain and live rainfall into a simple risk signal for residents.",
+    "highlights": [
+      "225 GPS-tagged drainage points surveyed with KoboToolbox",
+      "Flood Risk Score = 0.50 × drain choke + 0.20 × slope + 0.30 × rainfall",
+      "ArcGIS Pro weighted overlay (SRTM DEM, choke scores, Open-Meteo rainfall)",
+      "Mobile-first web app with Risk, Rainfall, Gutters and Advisory tabs",
+      "Prepared for presentation at the Esri User Conference, September 2026"
+    ],
+    "tech": [
+      "ArcGIS Pro",
+      "Flask",
+      "JavaScript",
+      "KoboToolbox",
+      "pyproj",
+      "Open-Meteo"
+    ],
+    "links": []
+  },
+  {
+    "title": "GeoFarmer — Crop Rotation Decision Support",
+    "year": "2026",
+    "status": "Prototype",
+    "category": "Geospatial",
+    "featured": true,
+    "image": "assets/images/projects/geofarmer.jpg",
+    "summary": "A NASA Space Apps Challenge app that helps farmers compare at least three crop-rotation strategies — including their current one — using soil, terrain and moisture data for each farm.",
+    "highlights": [
+      "Tap a farm parcel to run zonal statistics on soil pH, nitrogen, carbon, texture and wetness",
+      "Transparent rule-based engine recommends next-crop options",
+      "Rotation Planner and Strategy Comparison as the core experience"
+    ],
+    "tech": [
+      "Python",
+      "SoilGrids v2",
+      "DEM / slope",
+      "GeoTIFF",
+      "Web mapping"
+    ],
+    "links": []
+  },
+  {
+    "title": "KNUST GEO TREASURE HUNT",
+    "year": "2026",
+    "status": "Completed",
+    "category": "Software",
+    "featured": true,
+    "image": "assets/images/projects/treasure-hunt.jpg",
+    "summary": "A live multiplayer treasure-hunt game on a map of Africa, built for the Department of Geomatic Engineering's GIS Day 2026 celebration.",
+    "highlights": [
+      "Three timed rounds: Explorer, Geographer and GIS Master",
+      "Designed for around 100 simultaneous players",
+      "Admin dashboard with lead and assistant roles"
+    ],
+    "tech": [
+      "Next.js",
+      "TypeScript",
+      "React-Leaflet",
+      "Tailwind CSS"
+    ],
+    "links": []
+  },
+  {
+    "title": "RSEDC Member Portal",
+    "year": "2026",
+    "status": "In progress",
+    "category": "Software",
+    "featured": false,
+    "image": "",
+    "summary": "A member management platform for the Rural STEM Education Development Club — accounts, engagement points, events, announcements, messaging and certificates.",
+    "highlights": [
+      "Five role levels from Member to Super Administrator",
+      "Points, leaderboard and badges to reward engagement",
+      "Admin portal with analytics, email centre and audit logs"
+    ],
+    "tech": [
+      "Python",
+      "Streamlit",
+      "PostgreSQL"
+    ],
+    "links": []
+  },
+  {
+    "title": "Operations Platform for a Surveying Equipment Company",
+    "year": "2026",
+    "status": "In progress",
+    "category": "Software",
+    "featured": false,
+    "image": "",
+    "summary": "A multi-department business system for instrument intake, repair tracking, customer notifications, staff attendance and management reporting.",
+    "highlights": [
+      "Reception, Workshop, Manager and Admin dashboards",
+      "QR-code customer tracking portal for repair status",
+      "Built in both Flask + SQLite and a modular Streamlit version"
+    ],
+    "tech": [
+      "Flask",
+      "Streamlit",
+      "SQLite",
+      "Bootstrap",
+      "ReportLab"
+    ],
+    "links": []
+  },
+  {
+    "title": "Geodetic Coordinate Transformation App",
+    "year": "",
+    "status": "Completed",
+    "category": "Geospatial",
+    "featured": false,
+    "image": "",
+    "summary": "A mobile app for converting coordinates between Geographic, UTM, WGS84 and the Ghana War Office / Ghana Metre Grid systems — a KNUST Geomatic Engineering group project.",
+    "highlights": [
+      "Helmert transformation with the Clarke 1880 ellipsoid",
+      "Geographic ↔ UTM, WGS84 ↔ Ghana grids, Cartesian ↔ Geographic"
+    ],
+    "tech": [
+      "React",
+      "JavaScript",
+      "Geodesy"
+    ],
+    "links": []
+  },
+  {
+    "title": "MailApp — Bulk Email Platform",
+    "year": "2026",
+    "status": "Completed",
+    "category": "Software",
+    "featured": false,
+    "image": "",
+    "summary": "A complete bulk email web app built on Google Apps Script and Google Sheets, sending from each user's own Gmail.",
+    "highlights": [
+      "Rich-text composer, CSV recipient upload and personalisation",
+      "Scheduled and recurring emails, points-based usage",
+      "Admin panel with charts and user management"
+    ],
+    "tech": [
+      "Google Apps Script",
+      "Google Sheets",
+      "JavaScript"
+    ],
+    "links": []
+  }
+]

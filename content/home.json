@@ -1,0 +1,67 @@
+{
+  "headline": "Mapping risk.\nBuilding systems.",
+  "headline_highlight": "Raising builders.",
+  "intro": "I'm **Dennis Appiah Ansah** — a Geomatic Engineering student at KNUST who turns field data into tools communities can use, researches **flood risk and urban sanitation**, and leads hands-on STEM outreach as President of **RSEDC**.",
+  "buttons": [
+    {
+      "label": "View my work",
+      "url": "projects.html",
+      "style": "button"
+    },
+    {
+      "label": "Book a session",
+      "url": "contact.html#booking",
+      "style": "outline"
+    }
+  ],
+  "stats": [
+    {
+      "value": "225",
+      "label": "Drainage points surveyed in Kisseman"
+    },
+    {
+      "value": "10+",
+      "label": "Geospatial & software systems built"
+    },
+    {
+      "value": "12",
+      "label": "JHS students in the STEM Build Lab cohort"
+    },
+    {
+      "value": "1",
+      "label": "Club led as President — RSEDC"
+    }
+  ],
+  "pillars_title": "Three threads, one purpose: useful engineering.",
+  "pillars_text": "My academic work, software and outreach all serve the same goal — solving real problems for real communities in Ghana.",
+  "pillars": [
+    {
+      "title": "Geospatial Systems",
+      "icon": "map",
+      "text": "Web and mobile tools that turn field data, elevation models and rainfall into decisions — from flood early warning to crop-rotation planning."
+    },
+    {
+      "title": "Flood & Sanitation Research",
+      "icon": "research",
+      "text": "Field-driven research on flood risk and urban sanitation in Kisseman, Kumasi, using GPS surveys, DEM analysis and weighted overlay modelling."
+    },
+    {
+      "title": "STEM Outreach & Leadership",
+      "icon": "people",
+      "text": "As President of RSEDC, I lead hands-on STEM programmes that give Junior High School students their first taste of engineering."
+    }
+  ],
+  "cta_title": "Have a project, a research idea, or a school that needs STEM?",
+  "cta_buttons": [
+    {
+      "label": "Book an appointment",
+      "url": "contact.html#booking",
+      "style": "button"
+    },
+    {
+      "label": "Send a message",
+      "url": "contact.html",
+      "style": "outline"
+    }
+  ]
+}
