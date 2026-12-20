@@ -49,9 +49,32 @@ def safe_filename(name: str) -> str:
     return stem, ext.lower()
 
 
+GIT_ENV = {**os.environ, "GIT_EDITOR": "true", "GIT_SEQUENCE_EDITOR": "true", "GIT_MERGE_AUTOEDIT": "no"}
+
+
+def broken_content_files():
+    """Content files that aren't valid JSON or still contain Git conflict markers."""
+    bad = []
+    for f in sorted(CONTENT.glob("*.json")):
+        text = f.read_text(encoding="utf-8", errors="replace")
+        if re.search(r"^(<<<<<<<|=======|>>>>>>>)", text, re.M):
+            bad.append(f"{f.name} (has two versions mixed together)")
+            continue
+        try:
+            json.loads(text)
+        except ValueError as e:
+            bad.append(f"{f.name} ({e})")
+    return bad
+
+
+def rebase_in_progress():
+    git_dir = ROOT / ".git"
+    return (git_dir / "rebase-merge").exists() or (git_dir / "rebase-apply").exists()
+
+
 def run_git(args):
     try:
-        r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=120)
+        r = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, text=True, timeout=120, env=GIT_ENV)
         return r.returncode, (r.stdout + r.stderr).strip()
     except FileNotFoundError:
         return 127, "Git is not installed. Install it from https://git-scm.com, or push from VS Code's Source Control panel."
@@ -215,16 +238,46 @@ class Handler(SimpleHTTPRequestHandler):
                 if code != 0:
                     return self.send_json({"ok": False, "error": "This folder isn't connected to GitHub yet. Follow Step 2 in SETUP.md first."})
                 log = []
+                # 1. Finish (or undo) any update that got stuck last time
+                if rebase_in_progress():
+                    run_git(["add", "-A"])
+                    c, o = run_git(["rebase", "--continue"])
+                    if c != 0 and rebase_in_progress():
+                        run_git(["rebase", "--abort"])
+                    log.append("Finished an earlier update that had stopped halfway.")
+                # 2. Make sure we're on a branch (normally "main")
+                c, branch = run_git(["symbolic-ref", "--short", "-q", "HEAD"])
+                if c != 0 or not branch:
+                    c2, _ = run_git(["rev-parse", "--verify", "-q", "main"])
+                    if c2 == 0:
+                        run_git(["branch", "-f", "main", "HEAD"])
+                        run_git(["checkout", "main"])
+                        branch = "main"
+                    else:
+                        return self.send_json({"ok": False, "error": "Git isn't on a branch. In VS Code's terminal run:  git checkout main  — then try again."})
+                # 3. Never publish a broken content file
+                bad = broken_content_files()
+                if bad:
+                    return self.send_json({"ok": False, "error": "These content files are damaged, so nothing was published:\n- " + "\n- ".join(bad) + "\n\nAsk Claude to fix them, or restore one from content/.backups/."})
+                # 4. Save your changes
                 run_git(["add", "-A"])
                 code, out = run_git(["commit", "-m", msg])
                 log.append(out)
                 if code != 0 and "nothing to commit" not in out:
                     return self.send_json({"ok": False, "error": out})
-                code, out = run_git(["pull", "--rebase", "--autostash"])
+                # 5. Get the latest from GitHub (e.g. edits made in Pages CMS) and put yours on top
+                code, out = run_git(["pull", "--rebase", "--autostash", "origin", branch])
                 log.append(out)
                 if code != 0:
-                    return self.send_json({"ok": False, "error": "Couldn't get the latest version from GitHub:\n" + out})
-                code, out = run_git(["push"])
+                    if rebase_in_progress():
+                        run_git(["rebase", "--abort"])
+                    return self.send_json({"ok": False, "error":
+                        "Your laptop and GitHub (Pages CMS) both changed the same thing, so I stopped to keep both safe. "
+                        "Nothing was lost. Ask Claude for help, or in VS Code's terminal run:  git pull  and follow what it says.\n\n" + out})
+                bad = broken_content_files()
+                if bad:
+                    return self.send_json({"ok": False, "error": "After getting the latest from GitHub these files are damaged, so nothing was published:\n- " + "\n- ".join(bad)})
+                code, out = run_git(["push", "origin", branch])
                 log.append(out)
                 if code != 0:
                     return self.send_json({"ok": False, "error": out})
