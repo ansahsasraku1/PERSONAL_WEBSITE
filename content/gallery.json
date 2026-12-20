@@ -1,50 +1,33 @@
 [
   {
-    "image": "assets/images/gallery/stem-build-lab-1.jpg",
-    "caption": "Students at work during a Kumasi STEM Build Lab session",
-    "category": "Outreach",
+    "image": "/assets/uploads/0735a7f7-09e2-4cb4-b347-93a06ff5265c.jpg",
+    "caption": "RSEDC members at Ayeduase RC JHS",
+    "category": "Outreach ",
     "date": "2026",
     "location": "Kumasi",
-    "link": ""
+    "link": "https://www.linkedin.com/posts/rural-stem-education-development-club-rsedc_rsedc-stemeducation-sdg4-activity-7445169708720586752-SVpj?utm_source=share&utm_medium=member_android&rcm=ACoAAEp3qcIBmh0AJiyH_fCNcsPK7i1GKOwkKrQ"
   },
   {
-    "image": "/assets/uploads/20260509_110536.jpg",
+    "image": "/assets/uploads/1000677938.jpg",
     "caption": "Drainage field survey in Kisseman",
     "category": "Fieldwork",
-    "date": "2026",
+    "date": "May 2026",
     "location": "Kisseman, Accra",
     "link": "https://lnkd.in/p/d2MDiMFv"
   },
   {
-    "image": "assets/images/gallery/gis-day-2026.jpg",
-    "caption": "GEO TREASURE HUNT live on GIS Day 2026",
+    "image": "/assets/uploads/1000403795.jpg",
+    "caption": "SDG & STEM Outreach at Denkyembuoso",
     "category": "Events",
-    "date": "Nov 2026",
-    "location": "KNUST",
-    "link": ""
+    "date": "June 2026",
+    "location": "Denkyembuoso, Ashanti Region ",
+    "link": "https://www.linkedin.com/posts/rural-stem-education-development-club-rsedc_stem-green-energy-activity-7470094155864743939-zV0c?utm_source=share&utm_medium=member_android&rcm=ACoAAEp3qcIBmh0AJiyH_fCNcsPK7i1GKOwkKrQ"
   },
   {
-    "image": "assets/images/gallery/bridge-challenge.jpg",
-    "caption": "Popsicle-stick truss bridges built by JHS students",
-    "category": "Outreach",
-    "date": "Mar 2026",
-    "location": "Kumasi",
-    "link": ""
-  },
-  {
-    "image": "assets/images/gallery/rsedc-team.jpg",
-    "caption": "The RSEDC team",
-    "category": "Leadership",
-    "date": "2026",
-    "location": "KNUST",
-    "link": ""
-  },
-  {
-    "image": "assets/images/gallery/floodwatch-demo.jpg",
+    "image": "/assets/uploads/1000504296.jpg",
     "caption": "Presenting FloodWatch",
     "category": "Events",
     "date": "2026",
-    "location": "",
-    "link": ""
+    "location": "AGSE CONFERENCE - KNUST"
   }
 ]
