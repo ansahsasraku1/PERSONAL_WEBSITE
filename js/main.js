@@ -8,7 +8,7 @@
   "use strict";
 
   const page = document.body.dataset.page || "home";
-  const FILES = ["settings", "profile", "home", "about", "projects", "research", "volunteer", "gallery", "posts", "services"];
+  const FILES = ["settings", "profile", "home", "about", "projects", "research", "volunteer", "gallery", "posts", "services", "banners"];
 
   /* ---------- helpers ---------- */
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -144,6 +144,30 @@
       const pc = (v) => { const n = parseFloat(v); return (isFinite(n) && n > 20 && n < 300 ? n : 100) / 100; };
       document.documentElement.style.setProperty("--ts", pc(CFG.text_size));
       document.documentElement.style.setProperty("--hs", pc(CFG.heading_size));
+    }
+    // Text alignment and banner shape (Site settings)
+    {
+      const rootEl = document.documentElement;
+      rootEl.dataset.titleAlign = ["left", "center"].includes(CFG.title_align) ? CFG.title_align : "left";
+      rootEl.dataset.textAlign = ["left", "center", "justify"].includes(CFG.text_align) ? CFG.text_align : "left";
+      rootEl.dataset.banner = ["slim", "standard", "tall"].includes(CFG.banner_shape) ? CFG.banner_shape : "standard";
+      const ov = parseFloat(CFG.banner_overlay);
+      rootEl.style.setProperty("--shade", Math.min(0.9, Math.max(0, (isFinite(ov) ? ov : 50) / 100)));
+    }
+    // Full-width photo banner with a fixed shape; moves the page title onto the photo
+    function addBanner(section, image, focusText, titleEl) {
+      const focus = /^\s*\d{1,3}(\.\d+)?%\s+\d{1,3}(\.\d+)?%\s*$/.test(focusText || "") ? focusText.trim() : "50% 50%";
+      const banner = document.createElement("div");
+      banner.className = "banner";
+      banner.innerHTML = `<img src="${esc(src(image))}" alt="" fetchpriority="high" style="object-position:${esc(focus)}"><div class="banner-shade"></div><div class="container banner-title"></div>`;
+      const img = banner.querySelector("img");
+      img.onerror = () => { // photo missing: put the title back and remove the banner
+        if (titleEl) section.querySelector(".container")?.prepend(titleEl);
+        banner.remove(); section.classList.remove("has-banner");
+      };
+      if (titleEl) banner.querySelector(".banner-title").append(titleEl);
+      section.classList.add("has-banner");
+      section.prepend(banner);
     }
 
     // Logo (uploaded in the admin) or initials
@@ -310,15 +334,9 @@
       const root = document.documentElement.style;
       root.setProperty("--name-scale", pct(H.name_size));
       root.setProperty("--tag-scale", pct(H.headline_size));
-      // Top photo with focus point, height and darkness
+      // Top banner photo: only your name sits on the photo; the rest sits below it
       const hero = $("#hero");
-      if (hero && has(H.hero_image)) {
-        const focus = /^\s*\d{1,3}(\.\d+)?%\s+\d{1,3}(\.\d+)?%\s*$/.test(H.hero_focus || "") ? H.hero_focus.trim() : "50% 50%";
-        const ov = parseFloat(H.hero_overlay), shade = Math.min(0.9, Math.max(0, (isFinite(ov) ? ov : 50) / 100));
-        hero.classList.add("has-photo", "h-" + (["short", "medium", "tall", "full"].includes(H.hero_height) ? H.hero_height : "medium"));
-        hero.style.setProperty("--shade", shade);
-        hero.insertAdjacentHTML("afterbegin", `<div class="hero-photo"><img src="${esc(src(H.hero_image))}" alt="" fetchpriority="high" style="object-position:${esc(focus)}" onerror="this.closest('.hero').classList.remove('has-photo');this.parentNode.remove()"></div><div class="hero-shade"></div>`);
-      }
+      if (hero && has(H.hero_image)) addBanner(hero, H.hero_image, H.hero_focus, $("#hero-h1"));
       fill("#hero-lead", inline(esc(H.intro || "")));
       fill("#hero-buttons", arr(H.buttons).map(linkHtml).join(""));
       const mono = `<div class="monogram"><div>${esc(P.initials)}<small>ADD YOUR PHOTO</small></div></div>`;
@@ -625,6 +643,12 @@
 
     /* run */
     if (R[page]) R[page]();
+    // Banners for the other pages (Banners in the admin)
+    {
+      const B = (S.banners || {})[page === "post" ? "" : page];
+      const hero = $(".page-hero");
+      if (B && has(B.image) && hero) addBanner(hero, B.image, B.focus, hero.querySelector("h1"));
+    }
     $$("[data-newsletter]").forEach(el => (el.innerHTML = newsletterForm(el.dataset.newsletter)));
     renderFooter();
     bindFilters();

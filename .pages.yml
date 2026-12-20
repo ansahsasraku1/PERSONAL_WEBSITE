@@ -67,33 +67,11 @@ content:
         label: "Main heading (your name)"
         type: string
       - name: hero_image
-        label: "Top photo (shown behind your name — leave empty for no photo)"
+        label: "Top banner photo (your name sits on it — leave empty for no photo)"
         type: image
       - name: hero_focus
         label: "Photo focus point — across% down% (e.g. 50% 30%). The admin on your laptop lets you click to set it."
         type: string
-      - name: hero_height
-        label: "Photo height"
-        type: select
-        options:
-          values:
-            - { value: "short", label: "Short — a slim banner" }
-            - { value: "medium", label: "Medium (recommended)" }
-            - { value: "tall", label: "Tall" }
-            - { value: "full", label: "Full screen" }
-      - name: hero_overlay
-        label: "Photo darkness (so the text stays readable)"
-        type: select
-        options:
-          values:
-            - { value: "0", label: "0% — none" }
-            - { value: "20", label: "20%" }
-            - { value: "30", label: "30%" }
-            - { value: "40", label: "40%" }
-            - { value: "50", label: "50% (recommended)" }
-            - { value: "60", label: "60%" }
-            - { value: "70", label: "70%" }
-            - { value: "80", label: "80%" }
       - name: name_size
         label: "Main heading size"
         type: select
@@ -182,6 +160,82 @@ content:
           - { name: date, label: Date, type: string }
           - { name: title, label: Title, type: string }
           - { name: text, label: Text, type: text }
+
+  - name: banners
+    label: Page banners (photos)
+    type: file
+    path: content/banners.json
+    fields:
+      - name: about
+        label: "About page"
+        type: object
+        fields:
+          - name: image
+            label: "Banner photo (leave empty for no photo)"
+            type: image
+          - name: focus
+            label: "Photo focus point — across% down% (e.g. 50% 30%). On your laptop admin you can click to set it."
+            type: string
+      - name: projects
+        label: "Projects page"
+        type: object
+        fields:
+          - name: image
+            label: "Banner photo (leave empty for no photo)"
+            type: image
+          - name: focus
+            label: "Photo focus point — across% down% (e.g. 50% 30%). On your laptop admin you can click to set it."
+            type: string
+      - name: research
+        label: "Research page"
+        type: object
+        fields:
+          - name: image
+            label: "Banner photo (leave empty for no photo)"
+            type: image
+          - name: focus
+            label: "Photo focus point — across% down% (e.g. 50% 30%). On your laptop admin you can click to set it."
+            type: string
+      - name: volunteer
+        label: "Volunteering page"
+        type: object
+        fields:
+          - name: image
+            label: "Banner photo (leave empty for no photo)"
+            type: image
+          - name: focus
+            label: "Photo focus point — across% down% (e.g. 50% 30%). On your laptop admin you can click to set it."
+            type: string
+      - name: blog
+        label: "Blog page"
+        type: object
+        fields:
+          - name: image
+            label: "Banner photo (leave empty for no photo)"
+            type: image
+          - name: focus
+            label: "Photo focus point — across% down% (e.g. 50% 30%). On your laptop admin you can click to set it."
+            type: string
+      - name: gallery
+        label: "Gallery page"
+        type: object
+        fields:
+          - name: image
+            label: "Banner photo (leave empty for no photo)"
+            type: image
+          - name: focus
+            label: "Photo focus point — across% down% (e.g. 50% 30%). On your laptop admin you can click to set it."
+            type: string
+      - name: contact
+        label: "Contact page"
+        type: object
+        fields:
+          - name: image
+            label: "Banner photo (leave empty for no photo)"
+            type: image
+          - name: focus
+            label: "Photo focus point — across% down% (e.g. 50% 30%). On your laptop admin you can click to set it."
+            type: string
 
   - name: projects
     label: Projects
@@ -303,6 +357,42 @@ content:
             - { value: gold, label: "Gold, black & white" }
             - { value: stone, label: "Grey & white" }
             - { value: earth, label: "Brown & white" }
+      - name: banner_shape
+        label: "Banner shape (all pages)"
+        type: select
+        options:
+          values:
+            - { value: "slim", label: "Slim — phone 2:1, laptop 3:1" }
+            - { value: "standard", label: "Standard — phone 16:9, laptop 21:9 (recommended)" }
+            - { value: "tall", label: "Tall — phone 4:3, laptop 16:9" }
+      - name: banner_overlay
+        label: "Banner darkness (so titles stay readable)"
+        type: select
+        options:
+          values:
+            - { value: "0", label: "0% — none" }
+            - { value: "20", label: "20%" }
+            - { value: "30", label: "30%" }
+            - { value: "40", label: "40%" }
+            - { value: "50", label: "50% (recommended)" }
+            - { value: "60", label: "60%" }
+            - { value: "70", label: "70%" }
+            - { value: "80", label: "80%" }
+      - name: title_align
+        label: "Title alignment (page titles, headings, buttons)"
+        type: select
+        options:
+          values:
+            - { value: "left", label: "Left" }
+            - { value: "center", label: "Centre" }
+      - name: text_align
+        label: "Text alignment (paragraphs)"
+        type: select
+        options:
+          values:
+            - { value: "left", label: "Left (recommended)" }
+            - { value: "center", label: "Centre" }
+            - { value: "justify", label: "Justified (straight edges on both sides)" }
       - name: text_size
         label: "Text size (whole site)"
         type: select

@@ -610,7 +610,6 @@ p { margin: 0 0 1em; }
   .hero h1 { font-size: calc(42px * var(--name-scale, 1)); }
   .page-hero h1 { font-size: calc(38px * var(--hs, 1)); }
   .btn { padding: 13px 20px; }
-  .hero .btn-row .btn { width: 100%; justify-content: center; }
   .stat-value { font-size: calc(36px * var(--hs, 1)); }
   .brand-name { font-size: calc(17px * var(--ts, 1)); }
   .vol-card, .card { padding: 20px; }
@@ -632,33 +631,73 @@ img, video, iframe { max-width: 100%; }
 h1, h2, h3 { overflow-wrap: break-word; }
 
 /* =====================================================================
-   HOME HERO WITH PHOTO (set in the admin: Home page → Top photo)
+   HOME HERO TAGLINE
    ===================================================================== */
 .hero-tagline { font-family: var(--font-display); font-weight: 600; line-height: 1.15; letter-spacing: -0.01em;
   font-size: calc(clamp(24px, 3.4vw, 44px) * var(--tag-scale, 1)); margin: 0 0 22px; color: var(--on-dark); }
 .hero-tagline em { color: var(--accent); font-style: italic; }
-.hero.has-photo { position: relative; display: flex; align-items: flex-end; padding: 0; overflow: hidden; background: var(--dark); }
-.hero.has-photo .contours { display: none; }
-.hero-photo { position: absolute; inset: 0; z-index: 0; }
-.hero-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.hero-shade { position: absolute; inset: 0; z-index: 1;
-  background: linear-gradient(180deg, rgba(0,0,0,calc(var(--shade, .5) * .55)) 0%, rgba(0,0,0,var(--shade, .5)) 55%, rgba(0,0,0,calc(var(--shade, .5) + .25)) 100%); }
-.hero.has-photo .hero-grid { position: relative; z-index: 2; grid-template-columns: minmax(0, 1fr); width: 100%; padding-top: clamp(56px, 9vw, 120px); padding-bottom: clamp(40px, 6vw, 80px); }
-.hero.has-photo .portrait { display: none; }
-.hero.has-photo .hero-lead { color: rgba(255,255,255,.86); max-width: 680px; }
-.hero.has-photo .hero-lead strong, .hero.has-photo h1 { color: #fff; }
-.hero.has-photo .coord { color: rgba(255,255,255,.75); }
-.hero.has-photo .btn--ghost { color: #fff; }
-.hero.has-photo h1 { text-shadow: 0 2px 30px rgba(0,0,0,.35); }
-/* heights: the photo always spans the full width; height adapts to the screen */
-.hero.h-short  { min-height: clamp(380px, 58vh, 560px); }
-.hero.h-medium { min-height: clamp(460px, 72vh, 720px); }
-.hero.h-tall   { min-height: clamp(540px, 86vh, 900px); }
-.hero.h-full   { min-height: calc(100vh - 72px); min-height: calc(100svh - 72px); }
+
+/* =====================================================================
+   PHOTO BANNERS (Home: Home page → Top photo · Other pages: Banners)
+   Full width, fixed shape (Site settings → Banner shape)
+   ===================================================================== */
+.banner { position: relative; width: 100%; overflow: hidden; background: var(--dark-3);
+  aspect-ratio: 21 / 9; max-height: min(78vh, 900px); }
+[data-banner="slim"] .banner { aspect-ratio: 3 / 1; }
+[data-banner="tall"] .banner { aspect-ratio: 16 / 9; }
 @media (max-width: 700px) {
-  .hero.h-short  { min-height: 0; }
-  .hero.h-medium { min-height: clamp(440px, 70vh, 640px); }
-  .hero.h-tall   { min-height: clamp(520px, 82vh, 760px); }
+  .banner { aspect-ratio: 16 / 9; max-height: none; }
+  [data-banner="slim"] .banner { aspect-ratio: 2 / 1; }
+  [data-banner="tall"] .banner { aspect-ratio: 4 / 3; }
 }
-.hero.has-photo .hero-title { color: var(--accent-strong); text-shadow: 0 1px 12px rgba(0,0,0,.6); }
-.hero.has-photo .coord { text-shadow: 0 1px 10px rgba(0,0,0,.6); }
+.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.banner-shade { position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(0,0,0,calc(var(--shade, .5) * .25)) 0%, rgba(0,0,0,calc(var(--shade, .5) * .45)) 45%, rgba(0,0,0,calc(var(--shade, .5) + .3)) 100%); }
+.banner-title { position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; padding-bottom: clamp(14px, 3vw, 40px); }
+.banner-title h1 { color: #fff; margin: 0; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+.hero.has-banner, .page-hero.has-banner { padding-top: 0; }
+.hero.has-banner .contours, .page-hero.has-banner .contours { display: none; }
+.hero.has-banner .hero-grid { grid-template-columns: minmax(0, 1fr); padding-top: clamp(24px, 4vw, 48px); }
+.hero.has-banner .portrait { display: none; }
+.page-hero.has-banner > .container { padding-top: clamp(20px, 3.5vw, 40px); }
+.hero.has-banner .banner-title h1 { font-size: calc(clamp(36px, 7vw, 96px) * var(--name-scale, 1)); line-height: 1; }
+@media (max-width: 380px) { .hero.has-banner .banner-title h1 { font-size: calc(32px * var(--name-scale, 1)); } }
+.page-hero.has-banner .banner-title h1 { font-size: calc(clamp(32px, 6vw, 80px) * var(--hs, 1)); }
+
+/* =====================================================================
+   BUTTONS ON PHONES: sized to their text, 2–3 per line
+   ===================================================================== */
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn-row .btn { flex: 0 0 auto; }
+@media (max-width: 600px) {
+  .btn { padding: 11px 18px; font-size: calc(14px * var(--ts, 1)); gap: 7px; }
+  .btn svg { width: 15px; height: 15px; }
+  .btn-row { gap: 8px; }
+}
+@media (max-width: 380px) { .btn { padding: 10px 14px; } }
+
+/* =====================================================================
+   TEXT ALIGNMENT (Site settings → Title alignment / Text alignment)
+   ===================================================================== */
+[data-title-align="center"] .banner-title,
+[data-title-align="center"] .page-hero .container,
+[data-title-align="center"] .hero-grid > div:first-child,
+[data-title-align="center"] .section-head,
+[data-title-align="center"] .cta-band > div:first-child { text-align: center; }
+[data-title-align="center"] .section-head,
+[data-title-align="center"] .page-hero p,
+[data-title-align="center"] .hero-lead { margin-left: auto; margin-right: auto; }
+[data-title-align="center"] .section-head--split { flex-direction: column; align-items: center; }
+[data-title-align="center"] .eyebrow,
+[data-title-align="center"] .coord { justify-content: center; }
+[data-title-align="center"] .hero-grid .btn-row,
+[data-title-align="center"] .cta-band .btn-row { justify-content: center; }
+[data-title-align="center"] .cta-band { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+[data-text-align="center"] main p,
+[data-text-align="center"] main li { text-align: center; }
+[data-text-align="center"] main ul { list-style-position: inside; padding-left: 0; }
+[data-text-align="center"] .post-body .btn-row,
+[data-text-align="center"] .post-links { justify-content: center; }
+[data-text-align="justify"] main p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+/* labels, forms and small UI text keep their normal alignment */
+main .form-status, main .form-note, main .stat-label, main .tag, main .badge { text-align: inherit; }

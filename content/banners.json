@@ -1,0 +1,30 @@
+{
+  "about": {
+    "image": "",
+    "focus": "50% 50%"
+  },
+  "projects": {
+    "image": "",
+    "focus": "50% 50%"
+  },
+  "research": {
+    "image": "",
+    "focus": "50% 50%"
+  },
+  "volunteer": {
+    "image": "",
+    "focus": "50% 50%"
+  },
+  "blog": {
+    "image": "",
+    "focus": "50% 50%"
+  },
+  "gallery": {
+    "image": "",
+    "focus": "50% 50%"
+  },
+  "contact": {
+    "image": "",
+    "focus": "50% 50%"
+  }
+}

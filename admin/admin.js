@@ -27,6 +27,7 @@
     newsletter: { icon: "✉", sub: "Your subscribers, messages from your site, and newsletters you send." },
     posts: { icon: "✎", sub: "Stories and updates. They appear in the home page carousel and on the Blog page.", add: "New post" },
     home: { icon: "⌂", sub: "The headline, intro, numbers and buttons on your home page." },
+    banners: { icon: "▭", sub: "A banner photo for each page. Pick the shape and darkness in Site settings." },
     about: { icon: "☺", sub: "Your full story, quick facts, skills and timeline." },
     projects: { icon: "▣", sub: "Your projects. Turn on \"Show on home page\" to feature one.", add: "New project" },
     research: { icon: "⚗", sub: "Papers, conference work, proposals and studies.", add: "New research item" },
@@ -36,7 +37,7 @@
     profile: { icon: "◉", sub: "Your profile photo, logo, CV, contact details and social links." },
     settings: { icon: "⚙", sub: "Colour theme, form links and booking calendar." }
   };
-  const GROUPS = [["Audience", ["newsletter"]], ["Blog", ["posts"]], ["Pages", ["home", "about", "projects", "research", "volunteer", "gallery", "services"]], ["Profile & settings", ["profile", "settings"]]];
+  const GROUPS = [["Audience", ["newsletter"]], ["Blog", ["posts"]], ["Pages", ["home", "about", "banners", "projects", "research", "volunteer", "gallery", "services"]], ["Profile & settings", ["profile", "settings"]]];
 
   const S = { schema: [], data: {}, dirty: new Set(), section: null, item: null, server: false, search: "" };
 
@@ -208,15 +209,15 @@
   /* ---------- photo focus picker with phone + laptop previews ---------- */
   function focusField(f, obj, file, wrap) {
     const parse = v => { const m = String(v || "").match(/(\d+(?:\.\d+)?)%\s+(\d+(?:\.\d+)?)%/); return m ? [+m[1], +m[2]] : [50, 50]; };
-    const PH = { short: 186, medium: 192, tall: 225, full: 248 }, LP = { short: 98, medium: 121, tall: 145, full: 153 };
+    const RATIO = { slim: [2, 3], standard: [16 / 9, 21 / 9], tall: [4 / 3, 16 / 9] }; // [phone, laptop] width ÷ height
     const box = h("div", { class: "focus-wrap" });
     const txt = h("input", { type: "text", value: obj[f.name] || "50% 50%", oninput: e => { obj[f.name] = e.target.value; markDirty(file); paint(); } });
     function frame(kind, w, hgt, pos, src, shade, name) {
       return h("div", { class: "pv " + kind },
         h("div", { class: "pv-screen", style: `width:${w}px;height:${hgt}px` },
           h("img", { src, alt: "", style: `object-position:${pos}` }),
-          h("div", { class: "pv-shade", style: `background:rgba(0,0,0,${shade})` }),
-          h("div", { class: "pv-name", style: `font-size:${kind === "phone" ? 15 : 19}px` }, name || "Your name")),
+          h("div", { class: "pv-shade", style: `background:linear-gradient(180deg, rgba(0,0,0,${shade * .25}) 0%, rgba(0,0,0,${Math.min(1, shade + .3)}) 100%)` }),
+          h("div", { class: "pv-name", style: `font-size:${kind === "phone" ? 16 : 19}px` }, name)),
         h("small", {}, kind === "phone" ? "Phone" : "Laptop"));
     }
     function paint() {
@@ -225,8 +226,9 @@
       if (!img) { box.append(h("div", { class: "empty", style: "padding:22px" }, "Upload a top photo above, then click on it here to choose what stays in view.")); return; }
       const [x, y] = parse(obj[f.name]); const pos = `${x}% ${y}%`;
       const u = mediaUrl(img);
-      const ov = parseFloat(obj.hero_overlay); const shade = (isFinite(ov) ? ov : 50) / 100;
-      const height = obj.hero_height || "medium";
+      const st = S.data.settings || {};
+      const ov = parseFloat(st.banner_overlay); const shade = (isFinite(ov) ? ov : 50) / 100;
+      const [rp, rl] = RATIO[st.banner_shape] || RATIO.standard;
       const pick = h("div", { class: "focus-pick", title: "Click the most important part of the photo" },
         h("img", { src: u, alt: "", onclick: e => {
           const r = e.target.getBoundingClientRect();
@@ -238,8 +240,8 @@
         h("p", { class: "help", style: "margin:0 0 8px" }, "Click the part of the photo that must always stay visible (e.g. your face). The previews show how each screen crops it."),
         h("div", { class: "focus-grid" }, pick,
           h("div", { class: "pv-row" },
-            frame("phone", 140, PH[height] || 192, pos, u, shade, obj.hero_name),
-            frame("laptop", 300, LP[height] || 121, pos, u, shade, obj.hero_name))));
+            frame("phone", 200, Math.round(200 / rp), pos, u, shade, obj.hero_name || "Page title"),
+            frame("laptop", 300, Math.round(300 / rl), pos, u, shade, obj.hero_name || "Page title"))));
     }
     const repaint = () => { if (box.isConnected) paint(); };
     document.addEventListener("media-changed", repaint);
