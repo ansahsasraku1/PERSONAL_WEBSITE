@@ -4,7 +4,7 @@ This is the personal website of **Dennis Appiah** (formal name: Ansah Dennis App
 
 ## Stack and hosting
 - Plain HTML, CSS and vanilla JavaScript. There is no framework, no npm and no build step. Keep it that way unless Dennis asks otherwise.
-- Hosted on **Cloudflare Pages** from a **GitHub** repository; each push deploys automatically. Redirects and headers are in `_redirects` and `_headers`. (Netlify was used before; `netlify.toml` is kept only as a backup.)
+- Hosted on **Cloudflare** (Workers static assets, live at https://dennisappiahansah.daappiah11.workers.dev) from a **GitHub** repository; each push deploys automatically. Redirects and headers are in `_redirects` and `_headers`. (Netlify was used before; `netlify.toml` is kept only as a backup.)
 - Content is edited through **Pages CMS** (app.pagescms.org), which commits to GitHub. Its config is `.pages.yml`.
 - Run locally with VS Code Live Server. The pages `fetch()` the JSON content files, so `file://` doesn't work.
 
