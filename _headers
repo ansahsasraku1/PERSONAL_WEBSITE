@@ -1,0 +1,4 @@
+# Cloudflare Pages headers
+# Always fetch fresh content files so new posts and edits show up immediately
+/content/*
+  Cache-Control: no-cache

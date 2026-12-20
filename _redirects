@@ -1,0 +1,5 @@
+# Cloudflare Pages redirects
+# The built-in admin only runs on your laptop (admin_server.py).
+# Online, /admin sends you to the Pages CMS editor instead.
+/admin    https://app.pagescms.org  302
+/admin/*  https://app.pagescms.org  302

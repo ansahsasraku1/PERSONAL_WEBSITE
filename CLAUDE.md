@@ -4,7 +4,7 @@ This is the personal website of **Dennis Appiah** (formal name: Ansah Dennis App
 
 ## Stack and hosting
 - Plain HTML, CSS and vanilla JavaScript. There is no framework, no npm and no build step. Keep it that way unless Dennis asks otherwise.
-- Hosted on **Netlify** from a **GitHub** repository; each push deploys automatically.
+- Hosted on **Cloudflare Pages** from a **GitHub** repository; each push deploys automatically. Redirects and headers are in `_redirects` and `_headers`. (Netlify was used before; `netlify.toml` is kept only as a backup.)
 - Content is edited through **Pages CMS** (app.pagescms.org), which commits to GitHub. Its config is `.pages.yml`.
 - Run locally with VS Code Live Server. The pages `fetch()` the JSON content files, so `file://` doesn't work.
 
@@ -24,7 +24,7 @@ This is the personal website of **Dennis Appiah** (formal name: Ansah Dennis App
 - The profile has `photo` (hero portrait) and `logo` (menu mark and favicon; falls back to `initials`).
 - Home hero: `home.hero_name` is the big H1 and `headline`/`headline_highlight` form the tagline under it. When `home.hero_image` is set, the hero becomes a full-width photo (`.hero.has-photo`, portrait hidden), using `hero_focus` ("x% y%" → object-position), `hero_height` (short/medium/tall/full) and `hero_overlay` (0–90 darkness). The laptop admin renders `hero_focus` with a click-to-frame picker (`widget: "focus"` in schema.json).
 - Font sizes: `settings.text_size`/`heading_size` set the CSS vars `--ts`/`--hs` (percent), and `home.name_size`/`headline_size` set `--name-scale`/`--tag-scale`. In style.css, every px font-size is `calc(Npx * var(--ts, 1))` and every clamp heading is `* var(--hs, 1)`; keep that pattern for new rules.
-- Online, Netlify redirects `/admin/*` to app.pagescms.org.
+- Online, `_redirects` sends `/admin/*` to app.pagescms.org.
 
 ## Rules when editing
 1. **When adding a new content field, update all four:** `content/*.json`, `.pages.yml`, `admin/schema.json` and `js/main.js`. If a field is missing from those, it won't show in one of the admin panels.
