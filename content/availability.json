@@ -1,5 +1,14 @@
 {
   "intro": "Pick a day that suits you. Days when I'm in school or busy are marked and can't be booked. I'll confirm by email within 48 hours.",
+  "periods": [
+    {
+      "label": "At School",
+      "from": "2027-01-04",
+      "to": "2027-02-13",
+      "status": "limited",
+      "note": "Currently in school"
+    }
+  ],
   "weekly_off": {
     "monday": false,
     "tuesday": true,
