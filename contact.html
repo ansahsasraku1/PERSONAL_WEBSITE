@@ -69,7 +69,7 @@
           <!-- BOOKING -->
           <div class="tab-panel" id="panel-booking" role="tabpanel" hidden>
             <div id="booking-area">
-              <p class="form-note" style="margin-bottom:20px">Tell me about your project and suggest a time. I'll confirm by email within 48 hours.</p>
+              <p class="form-note" id="booking-intro" style="margin-bottom:20px">Tell me about your project and pick a day. I'll confirm by email within 48 hours.</p>
               <form class="form js-form" data-form="booking" novalidate>
                 <div class="form-row">
                   <div class="field"><label for="b-name">Your name *</label><input id="b-name" name="name" required autocomplete="name"></div>
@@ -89,12 +89,26 @@
                     </select>
                   </div>
                 </div>
-                <div class="form-row">
-                  <div class="field"><label for="b-date">Preferred date *</label><input id="b-date" name="preferred_date" type="date" required></div>
-                  <div class="field"><label for="b-time">Preferred time (GMT)</label><input id="b-time" name="preferred_time" type="time"></div>
+                <div class="field">
+                  <span class="field-label">Pick a date *</span>
+                  <div class="cal" id="booking-cal"></div>
+                  <input type="hidden" id="b-date" name="preferred_date" data-required-msg="Please pick a date on the calendar.">
                 </div>
-                <div class="field"><label for="b-mode">Meeting format</label>
-                  <select id="b-mode" name="meeting_format"><option>Online (Google Meet / Zoom)</option><option>Phone / WhatsApp call</option><option>In person (Kumasi)</option></select>
+                <div class="form-row">
+                  <div class="field"><label for="b-time">Preferred time (Ghana time, GMT)</label><input id="b-time" name="preferred_time" type="time"></div>
+                  <div class="field"><label for="b-mode">Meeting format *</label>
+                    <select id="b-mode" name="meeting_format" required>
+                      <option>Online (Google Meet / Zoom)</option>
+                      <option>Phone / WhatsApp call</option>
+                      <option value="In person — Kumasi">In person — Kumasi</option>
+                      <option value="In person — Accra">In person — Accra</option>
+                      <option value="other">In person — somewhere else…</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="field" id="b-location-field" hidden>
+                  <label for="b-location">Where would you like to meet? *</label>
+                  <input id="b-location" name="meeting_location" placeholder="e.g. Takoradi, Cape Coast, your school or office">
                 </div>
                 <div class="field"><label for="b-details">Project details *</label><textarea id="b-details" name="details" required placeholder="What are you trying to build or solve? Any deadline?"></textarea></div>
                 <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off">

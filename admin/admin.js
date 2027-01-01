@@ -33,11 +33,12 @@
     research: { icon: "⚗", sub: "Papers, conference work, proposals and studies.", add: "New research item" },
     volunteer: { icon: "♥", sub: "Leadership roles and volunteer activities.", add: "New activity" },
     gallery: { icon: "▦", sub: "Photos with captions for the Gallery page.", add: "Add photo" },
+    availability: { icon: "▦", sub: "Mark the days you're in school or busy. Visitors can only book the free days." },
     services: { icon: "✦", sub: "What people can book you for (Contact page).", add: "New service" },
     profile: { icon: "◉", sub: "Your profile photo, logo, CV, contact details and social links." },
     settings: { icon: "⚙", sub: "Colour theme, form links and booking calendar." }
   };
-  const GROUPS = [["Audience", ["newsletter"]], ["Blog", ["posts"]], ["Pages", ["home", "about", "banners", "projects", "research", "volunteer", "gallery", "services"]], ["Profile & settings", ["profile", "settings"]]];
+  const GROUPS = [["Audience", ["newsletter"]], ["Blog", ["posts"]], ["Pages", ["home", "about", "banners", "projects", "research", "volunteer", "gallery", "availability", "services"]], ["Profile & settings", ["profile", "settings"]]];
 
   const S = { schema: [], data: {}, dirty: new Set(), section: null, item: null, server: false, search: "" };
 
@@ -333,7 +334,7 @@
     return box;
   }
 
-  const addWord = l => /link|button/i.test(l || "") ? "link / button" : /photo/i.test(l || "") ? "photo" : /number/i.test(l || "") ? "number" : /skill/i.test(l || "") ? "skill group" : /milestone|journey/i.test(l || "") ? "milestone" : /social/i.test(l || "") ? "social link" : "item";
+  const addWord = l => /busy|period/i.test(l || "") ? "busy period" : /link|button/i.test(l || "") ? "link / button" : /photo/i.test(l || "") ? "photo" : /number/i.test(l || "") ? "number" : /skill/i.test(l || "") ? "skill group" : /milestone|journey/i.test(l || "") ? "milestone" : /social/i.test(l || "") ? "social link" : "item";
   const itemTitle = it => it?.title || (it?.role ? `${it.role}${it.org ? " — " + it.org : ""}` : "") || it?.label || it?.caption || it?.value || it?.group || it?.date || "Untitled";
 
   function repeatEditor(f, list, file) {

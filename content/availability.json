@@ -1,0 +1,20 @@
+{
+  "intro": "Pick a day that suits you. Days when I'm in school or busy are marked and can't be booked. I'll confirm by email within 48 hours.",
+  "weekly_off": {
+    "monday": false,
+    "tuesday": false,
+    "wednesday": false,
+    "thursday": false,
+    "friday": false,
+    "saturday": false,
+    "sunday": false
+  },
+  "min_notice_days": "1",
+  "months_ahead": "6",
+  "periods": [],
+  "in_person_locations": [
+    "Kumasi",
+    "Accra"
+  ],
+  "allow_other_location": true
+}

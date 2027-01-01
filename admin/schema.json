@@ -1007,6 +1007,172 @@
   "file": "gallery"
  },
  {
+  "name": "availability",
+  "label": "Booking calendar (availability)",
+  "type": "file",
+  "path": "content/availability.json",
+  "fields": [
+   {
+    "name": "intro",
+    "label": "Message above the calendar",
+    "type": "text"
+   },
+   {
+    "name": "periods",
+    "label": "Busy days & school periods (add one for each term, exam period, trip…)",
+    "type": "object",
+    "list": true,
+    "fields": [
+     {
+      "name": "label",
+      "label": "What's on (e.g. In school, Exams, Travelling, Conference)",
+      "type": "string"
+     },
+     {
+      "name": "from",
+      "label": "From",
+      "type": "date"
+     },
+     {
+      "name": "to",
+      "label": "To (same as From for a single day)",
+      "type": "date"
+     },
+     {
+      "name": "status",
+      "label": "Can people still book these days?",
+      "type": "select",
+      "options": {
+       "values": [
+        {
+         "value": "busy",
+         "label": "No — not available"
+        },
+        {
+         "value": "limited",
+         "label": "Yes, but limited (e.g. online only or evenings)"
+        }
+       ]
+      }
+     },
+     {
+      "name": "note",
+      "label": "Note shown to visitors (optional, e.g. Online only after 5 pm)",
+      "type": "string"
+     }
+    ]
+   },
+   {
+    "name": "weekly_off",
+    "label": "Days I'm never available (every week)",
+    "type": "object",
+    "fields": [
+     {
+      "name": "monday",
+      "label": "Monday",
+      "type": "boolean"
+     },
+     {
+      "name": "tuesday",
+      "label": "Tuesday",
+      "type": "boolean"
+     },
+     {
+      "name": "wednesday",
+      "label": "Wednesday",
+      "type": "boolean"
+     },
+     {
+      "name": "thursday",
+      "label": "Thursday",
+      "type": "boolean"
+     },
+     {
+      "name": "friday",
+      "label": "Friday",
+      "type": "boolean"
+     },
+     {
+      "name": "saturday",
+      "label": "Saturday",
+      "type": "boolean"
+     },
+     {
+      "name": "sunday",
+      "label": "Sunday",
+      "type": "boolean"
+     }
+    ]
+   },
+   {
+    "name": "min_notice_days",
+    "label": "How much notice do you need?",
+    "type": "select",
+    "options": {
+     "values": [
+      {
+       "value": "0",
+       "label": "Same day is fine"
+      },
+      {
+       "value": "1",
+       "label": "At least 1 day"
+      },
+      {
+       "value": "2",
+       "label": "At least 2 days"
+      },
+      {
+       "value": "3",
+       "label": "At least 3 days"
+      },
+      {
+       "value": "7",
+       "label": "At least a week"
+      }
+     ]
+    }
+   },
+   {
+    "name": "months_ahead",
+    "label": "How far ahead can people book?",
+    "type": "select",
+    "options": {
+     "values": [
+      {
+       "value": "3",
+       "label": "3 months"
+      },
+      {
+       "value": "6",
+       "label": "6 months"
+      },
+      {
+       "value": "9",
+       "label": "9 months"
+      },
+      {
+       "value": "12",
+       "label": "12 months"
+      }
+     ]
+    }
+   },
+   {
+    "name": "in_person_locations",
+    "label": "In-person meeting places (e.g. Kumasi, Accra)",
+    "type": "string",
+    "list": true
+   },
+   {
+    "name": "allow_other_location",
+    "label": "Let visitors type another place (\"In person — somewhere else\")",
+    "type": "boolean"
+   }
+  ],
+  "file": "availability"
+ },
+ {
   "name": "services",
   "label": "Services (Contact page)",
   "type": "file",

@@ -8,7 +8,7 @@
   "use strict";
 
   const page = document.body.dataset.page || "home";
-  const FILES = ["settings", "profile", "home", "about", "projects", "research", "volunteer", "gallery", "posts", "services", "banners"];
+  const FILES = ["settings", "profile", "home", "about", "projects", "research", "volunteer", "gallery", "posts", "services", "banners", "availability"];
 
   /* ---------- helpers ---------- */
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -499,6 +499,7 @@
         fill("#booking-area", `<iframe class="booking-embed" src="${esc(CFG.booking_url)}" title="Book an appointment" loading="lazy"></iframe>
           <p class="form-note" style="margin-top:12px">Calendar not loading? <a href="${esc(CFG.booking_url)}" target="_blank" rel="noopener">Open the booking page</a>.</p>`);
       }
+      if ($("#booking-cal")) bookingCalendar(S.availability || {});
       $$(".tab").forEach(tab => tab.addEventListener("click", () => {
         $$(".tab").forEach(t => { t.classList.toggle("active", t === tab); t.setAttribute("aria-selected", t === tab); });
         $$(".tab-panel").forEach(p => (p.hidden = p.id !== tab.dataset.panel));
@@ -506,6 +507,93 @@
       const hash = location.hash.replace("#", "");
       $(`.tab[data-panel="panel-${hash}"]`)?.click();
     };
+
+    /* ---------- booking calendar (Availability in the admin) ---------- */
+    function bookingCalendar(A) {
+      const box = $("#booking-cal"), input = $("#b-date");
+      const pad = n => String(n).padStart(2, "0");
+      const key = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const notice = Math.max(0, parseInt(A.min_notice_days, 10) || 0);
+      const first = new Date(today); first.setDate(first.getDate() + notice);
+      const ahead = Math.min(24, Math.max(1, parseInt(A.months_ahead, 10) || 6));
+      const last = new Date(today.getFullYear(), today.getMonth() + ahead + 1, 0);
+      const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
+      const off = A.weekly_off || {};
+      const periods = arr(A.periods).filter(p => /^\d{4}-\d{2}-\d{2}/.test(p.from || ""))
+        .map(p => ({ ...p, from: String(p.from).slice(0, 10), to: /^\d{4}-\d{2}-\d{2}/.test(p.to || "") ? String(p.to).slice(0, 10) : String(p.from).slice(0, 10) }));
+      if (has(A.intro)) fill("#booking-intro", esc(A.intro));
+
+      // meeting places
+      const sel = $("#b-mode");
+      if (sel) {
+        const places = arr(A.in_person_locations).filter(has);
+        sel.innerHTML = `<option>Online (Google Meet / Zoom)</option><option>Phone / WhatsApp call</option>` +
+          places.map(p => `<option value="In person — ${esc(p)}">In person — ${esc(p)}</option>`).join("") +
+          (A.allow_other_location !== false ? `<option value="other">In person — somewhere else…</option>` : "");
+        const locField = $("#b-location-field"), loc = $("#b-location");
+        sel.addEventListener("change", () => {
+          const other = sel.value === "other";
+          locField.hidden = !other; loc.required = other;
+          if (other) loc.focus();
+        });
+      }
+
+      function status(d) {
+        const k = key(d);
+        if (d < first || d > last) return { s: "past" };
+        const p = periods.find(p => k >= p.from && k <= p.to);
+        if (p) return { s: p.status === "limited" ? "limited" : "busy", label: p.label || (p.status === "limited" ? "Limited" : "Busy"), note: p.note || "" };
+        if (off[DAYS[d.getDay()]]) return { s: "busy", label: "Not available on " + DAYS[d.getDay()][0].toUpperCase() + DAYS[d.getDay()].slice(1) + "s", note: "" };
+        return { s: "open" };
+      }
+
+      let view = new Date(first.getFullYear(), first.getMonth(), 1);
+      function draw() {
+        const y = view.getFullYear(), m = view.getMonth();
+        const start = new Date(y, m, 1), lead = (start.getDay() + 6) % 7; // Monday first
+        const dim = new Date(y, m + 1, 0).getDate();
+        const canPrev = new Date(y, m, 1) > new Date(first.getFullYear(), first.getMonth(), 1);
+        const canNext = new Date(y, m + 1, 1) <= last;
+        let cells = "";
+        for (let i = 0; i < lead; i++) cells += `<span class="cal-blank"></span>`;
+        for (let d = 1; d <= dim; d++) {
+          const date = new Date(y, m, d), k = key(date), st = status(date);
+          const tip = st.s === "past" ? "Not bookable" : st.s === "open" ? "Available" : `${st.label}${st.note ? " — " + st.note : ""}`;
+          cells += `<button type="button" class="cal-day is-${st.s}${input.value === k ? " is-selected" : ""}${k === key(today) ? " is-today" : ""}"
+            data-date="${k}" ${st.s === "busy" || st.s === "past" ? "disabled" : ""} title="${esc(tip)}" aria-label="${esc(date.toDateString() + ": " + tip)}">${d}</button>`;
+        }
+        box.innerHTML = `
+          <div class="cal-head">
+            <button type="button" class="cal-nav" data-go="-1" ${canPrev ? "" : "disabled"} aria-label="Previous month">‹</button>
+            <strong>${start.toLocaleDateString("en-GB", { month: "long", year: "numeric" })}</strong>
+            <button type="button" class="cal-nav" data-go="1" ${canNext ? "" : "disabled"} aria-label="Next month">›</button>
+          </div>
+          <div class="cal-grid cal-week">${["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map(w => `<span>${w}</span>`).join("")}</div>
+          <div class="cal-grid">${cells}</div>
+          <div class="cal-legend"><span><i class="lg-open"></i>Available</span><span><i class="lg-limited"></i>Limited</span><span><i class="lg-busy"></i>In school / busy</span></div>
+          <p class="cal-picked" aria-live="polite">${picked()}</p>`;
+      }
+      function picked() {
+        if (!input.value) return "No date picked yet.";
+        const [yy, mm, dd] = input.value.split("-").map(Number), d = new Date(yy, mm - 1, dd), st = status(d);
+        const nice = d.toLocaleDateString("en-GB", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+        return `<b>${esc(nice)}</b>${st.s === "limited" ? ` — <span class="cal-warn">${esc(st.label)}${st.note ? ": " + esc(st.note) : ""}</span>` : ""}`;
+      }
+      box.addEventListener("click", e => {
+        const nav = e.target.closest(".cal-nav");
+        if (nav) { view = new Date(view.getFullYear(), view.getMonth() + +nav.dataset.go, 1); draw(); return; }
+        const day = e.target.closest(".cal-day");
+        if (day && !day.disabled) {
+          input.value = day.dataset.date; draw(); box.querySelector(".is-selected")?.focus();
+          const st = input.form?.querySelector(".form-status");
+          if (st && st.textContent === input.dataset.requiredMsg) { st.textContent = ""; st.className = "form-status"; }
+        }
+      });
+      // clear the date after a successful send
+      input.form?.addEventListener("reset", () => setTimeout(() => { input.value = ""; draw(); $("#b-location-field").hidden = true; }, 0));
+      draw();
+    }
 
     /* ---------- forms: saved to your Google Sheet (Apps Script) ---------- */
     function bindForms() {
@@ -521,6 +609,13 @@
           const status = $(".form-status", form);
           const type = form.dataset.form;
           const btn = form.querySelector('button[type="submit"]');
+          const missing = [...form.querySelectorAll("input[type=hidden][data-required-msg]")].find(i => !i.value);
+          if (missing) {
+            status.className = "form-status err";
+            status.textContent = missing.dataset.requiredMsg;
+            form.querySelector(".cal")?.scrollIntoView({ behavior: "smooth", block: "center" });
+            return;
+          }
           if (!form.checkValidity()) {
             status.className = "form-status err";
             status.textContent = "Please fill in the required fields correctly.";
@@ -529,6 +624,8 @@
           }
           const data = Object.fromEntries(new FormData(form).entries());
           if (data._gotcha) return; // spam bot
+          if (data.meeting_format === "other") data.meeting_format = `In person — ${data.meeting_location || "location not given"}`;
+          delete data.meeting_location;
           if (!has(endpoint)) {
             status.className = "form-status err";
             status.textContent = type === "newsletter"
