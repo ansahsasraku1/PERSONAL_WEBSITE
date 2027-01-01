@@ -97,19 +97,29 @@
   ],
   "timeline": [
     {
-      "date": "Nov 2026",
+      "date": "Full time",
+      "title": "Mobile Photographer",
+      "text": "I love nature and people so I capture beautiful moments I see everyday. "
+    },
+    {
+      "date": "November 2026",
       "title": "KNUST GIS Day 2026",
       "text": "Built GEO TREASURE HUNT, a live multiplayer map game for the Department of Geomatic Engineering."
     },
     {
-      "date": "2026",
+      "date": "November 2026",
       "title": "NASA Space Apps Challenge",
       "text": "Built GeoFarmer, a crop-rotation decision-support app using soil, terrain and climate layers."
     },
     {
-      "date": "Sep 2026",
-      "title": "FloodWatch — Esri User Conference",
+      "date": "September 2026",
+      "title": "FloodWatch - Esri User Conference",
       "text": "Prepared the Kisseman flood early warning system for presentation."
+    },
+    {
+      "date": "September 2026",
+      "title": "AGSE Conference",
+      "text": "Presented a paper aat the Applied Geoinformation for Society and Environment"
     },
     {
       "date": "May 2026",
@@ -117,14 +127,9 @@
       "text": "Coordinated the RSEDC × Sylvia Obeng Foundation partnership for weekly hands-on STEM sessions."
     },
     {
-      "date": "Mar 2026",
+      "date": "March 2026",
       "title": "RSEDC bridge-building challenge",
       "text": "Wrote the step-by-step manual for a JHS popsicle-stick truss bridge activity."
-    },
-    {
-      "date": "Present",
-      "title": "BSc Geomatic Engineering, KNUST",
-      "text": "Undergraduate studies in surveying, geodesy, GIS and remote sensing."
     },
     {
       "date": "November 2025",
