@@ -3,7 +3,7 @@
   "weekly_off": {
     "monday": false,
     "tuesday": true,
-    "wednesday": true,
+    "wednesday": false,
     "thursday": true,
     "friday": false,
     "saturday": false,
