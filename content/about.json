@@ -1,8 +1,8 @@
 {
   "headline": "Rooted in place. Driven by data.",
-  "subtitle": "Geomatic Engineering student, geospatial developer, researcher and STEM leader from Kumasi, Ghana.",
-  "intro": "I'm Dennis Appiah, a Geomatic Engineering student at Kwame Nkrumah University of Science and Technology (KNUST), an aspiring geospatial professional and geospatial systems developer, passionate about leveraging spatial technologies to solve real-world challenges.",
-  "body": "My work sits where geospatial science meets real communities. I'm most interested in questions that maps can answer and software can act on: Which drains will choke first when the rain comes? Which crop should a farmer plant next season? How do we warn people early enough to matter?\n\nMy main research focus is flood risk and urban sanitation in Kisseman, Kumasi. I've surveyed 225 drainage points with KoboToolbox, combined them with SRTM elevation data and live rainfall in ArcGIS Pro, and built **FloodWatch** — a citizen-facing early warning app that turns that analysis into a simple Low / Moderate / High risk signal.\n\nAlongside research, I build software. I've developed Flask, Streamlit, Next.js and Google Apps Script systems for businesses, student organisations and competitions — including business operations platforms for a surveying equipment company, a member portal for RSEDC, and a live multiplayer map game for KNUST's GIS Day 2026.\n\nOutside the lab, I lead RSEDC, where we run hands-on STEM sessions for Junior High School students. Through our partnership with the Sylvia Obeng Foundation, the Kumasi STEM Build Lab gives a cohort of students weekly, practical engineering challenges — from bridge building to problem-solving with real materials.\n\nI'm deeply interested in Ghanaian history and culture — enough that I once built a browser strategy game set among the historical kingdoms of ancient Ghana. I believe the best engineering is rooted in place: it understands the people and the land it serves.",
+  "subtitle": "Geomatic Engineering student, geospatial developer, researcher and SDG & STEM ADVOCATE from Ghana.",
+  "intro": "I am Dennis Appiah Ansah, a final year Geomatic Engineering student at Kwame Nkrumah University of Science and Technology (KNUST), an aspiring geospatial professional and geospatial systems developer, passionate about leveraging spatial technologies to solve real-world challenges.",
+  "body": "## About Me\n\nI'm Dennis Appiah, a Geomatic Engineering student at Kwame Nkrumah University of Science and Technology (KNUST), an aspiring geospatial professional and systems developer with a growing interest in the application of spatial technologies to real-world challenges.\n\nMy work and interests sit at the intersection of geospatial science, software development and sustainable development. I'm particularly interested in how Geographic Information Systems (GIS), remote sensing, Earth observation and emerging technologies can help us better understand our environment, improve decision-making and address challenges facing communities across Africa. From urban flooding and environmental degradation to agricultural productivity and land administration, I see geospatial technology as more than a tool for mapping places; it is a means of understanding the world and developing solutions that make a difference.\n\n### Research and Geospatial Innovation\n\nOne of my major areas of interest is urban flood risk assessment and environmental monitoring. Through **FloodWatch**, a geospatial flood risk assessment and citizen-facing early warning initiative, I have been exploring how terrain information, drainage infrastructure, land use and rainfall data can be integrated to understand flood vulnerability and communicate risk at the community level.\n\nThe project began with field data collection in Kisseman, Greater Accra, where I documented 225 drainage points using KoboToolbox. I subsequently integrated these observations with elevation data, terrain derivatives and other geospatial datasets using ArcGIS Pro to develop a spatial framework for assessing flood risk. The broader vision is to bridge the gap between technical flood modelling and public awareness by translating geospatial analysis into accessible information that communities can understand and act upon.\n\nBeyond flood research, my interests extend to agricultural applications of Earth observation, land information management, environmental sustainability and the use of artificial intelligence and machine learning in geospatial problem-solving.\n\n### Technology and Systems Development\n\nI also enjoy building digital solutions. My experience spans geospatial applications, web development and workflow automation, using technologies and frameworks such as Python, Flask, Streamlit, Next.js and Google Apps Script.\n\nI've developed systems for businesses, student organisations and innovation initiatives, including business operations platforms for a surveying equipment company, digital membership and administrative solutions for RSEDC, and an interactive multiplayer mapping game for KNUST's GIS Day 2026.\n\nWhat interests me most about software development is the opportunity to move beyond identifying problems to actually building systems that address them. Whether it is automating an organisational process, improving access to information or making spatial data more interactive, I enjoy bringing ideas to life through technology.\n\n### Leadership and Community Development\n\nBeyond academics and technology, I'm passionate about education, mentorship and creating opportunities for young people. I currently serve as President of the **Rural STEM Education Development Club (RSEDC)** at KNUST, an organisation committed to making science, technology, engineering and mathematics more accessible to young learners, particularly those in underserved communities.\n\nThrough our activities and partnership with the Sylvia Obeng Foundation, we support initiatives such as the Kumasi STEM Build Lab, where Junior High School students engage in practical, hands-on engineering activities. These experiences expose young learners to the possibilities of STEM education through experimentation, creativity and problem-solving.\n\nI believe that access to knowledge and practical learning opportunities should not be determined by where a child grows up. My involvement in STEM outreach is therefore part of a broader commitment to empowering young people to discover their potential and become active contributors to their communities.\n\n### Beyond Engineering\n\nAway from the technical side of my work, I have a deep appreciation for Ghanaian history, culture and heritage. This interest has also found its way into my creative and technical pursuits, including the development of a browser-based strategy game inspired by the historical kingdoms of ancient Ghana.\n\nI enjoy exploring the relationship between technology, culture and society, particularly how digital tools can be used to preserve, interpret and communicate our heritage.\n\nUltimately, I aspire to contribute to a generation of African professionals who are not only proficient in technology but also understand the communities, environments and challenges their work is intended to serve. Whether through research, software development, leadership or innovation, I remain committed to learning, building and using what I know to create meaningful impact.",
   "buttons": [
     {
       "label": "Get in touch",
@@ -17,10 +17,10 @@
     },
     {
       "label": "Based in",
-      "value": "Kumasi, Ghana"
+      "value": "Kumasi/Accra, Ghana"
     },
     {
-      "label": "Leads",
+      "label": "Executive Director",
       "value": "Rural STEM Education Development Club (RSEDC)"
     },
     {
@@ -91,17 +91,11 @@
         "Club leadership",
         "Partnership coordination",
         "Event & programme design",
-        "Volunteer coordination",
-        "STEM facilitation"
+        "Volunteer coordination"
       ]
     }
   ],
   "timeline": [
-    {
-      "date": "Dec 2026",
-      "title": "Ghana Geospatial Innovation Challenge (GGIC)",
-      "text": "Authored the concept note for a national student geospatial innovation competition."
-    },
     {
       "date": "Nov 2026",
       "title": "KNUST GIS Day 2026",
@@ -131,6 +125,11 @@
       "date": "Present",
       "title": "BSc Geomatic Engineering, KNUST",
       "text": "Undergraduate studies in surveying, geodesy, GIS and remote sensing."
+    },
+    {
+      "date": "November 2025",
+      "title": "AfricaGIS 2025 and UN-GGIM: Africa XI Joint Conference",
+      "text": "Presented a paper on sanitation infrastructure distribution and solid waste disposal in Kisseman, Accra."
     }
   ]
 }
