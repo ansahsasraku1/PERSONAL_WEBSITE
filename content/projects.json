@@ -24,8 +24,8 @@
     ],
     "links": [
       {
-        "label": "https://storymaps.arcgis.com/stories/765b06b7afa741e08a8b14f67db7d4a2",
-        "url": "See FloodWatch here",
+        "label": "See FLOODWATCH here",
+        "url": "https://storymaps.arcgis.com/stories/765b06b7afa741e08a8b14f67db7d4a2",
         "style": "outline"
       }
     ]
